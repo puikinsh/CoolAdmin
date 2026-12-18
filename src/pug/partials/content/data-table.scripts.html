@@ -54,6 +54,35 @@
             return div.innerHTML;
         }
 
+        const {t,read,save,panel,csv,header,compose,nameField,emailField,statusField} = CoolActions;
+        const added = read('subscribers',[]);
+        DATA.unshift(...added);
+        let matches = [];
+        header[0].onclick = () => csv('subscribers.csv',[
+            ['Name','Email','Plan','Amount','Status','Signup'],
+            ...matches.map(row => [row.name,row.email,row.plan,row.amount,row.status,row.signup])
+        ]);
+        header[1].onclick = () => panel(header[1].textContent.trim(),[
+            ['name',nameField],['email',emailField,'email'],
+            ['plan','Plan',[...new Set(DATA.map(row=>row.plan))]],
+            ['amount',t('Amount','Importe','المبلغ'),'number'],
+            ['status',statusField,Object.keys(STATUS)]
+        ],data => {
+            const row = {...data,amount:Number(data.amount),signup:new Date().toISOString().slice(0,10)};
+            added.unshift(row);
+            DATA.unshift(row);
+            save('subscribers',added);
+            search.value = state.query = row.email;
+            state.page = 1;
+            render();
+        });
+        tbody.onclick = event => {
+            const link = event.target.closest('a');
+            if (link) {
+                event.preventDefault();
+                compose(link.textContent);
+            }
+        };
         function render() {
             const q = state.query.trim().toLowerCase();
             const filtered = q
@@ -69,6 +98,7 @@
                 return state.dir === 'asc' ? cmp : -cmp;
             });
 
+            matches = filtered;
             const total = filtered.length;
             const totalPages = Math.max(1, Math.ceil(total / state.perPage));
             if (state.page > totalPages) state.page = totalPages;
@@ -81,7 +111,7 @@
             } else {
                 empty.style.display = 'none';
                 tbody.innerHTML = slice.map((row) => {
-                    const s = STATUS[row.status] || { label: row.status, cls: '' };
+                    const s = STATUS[row.status] || { label: '', cls: '' };
                     return '<tr>' +
                         '<td><strong style="color:var(--m-text);font-weight:500;">' + escapeHtml(row.name) + '</strong></td>' +
                         '<td><a href="#" style="color:var(--m-accent);text-decoration:none;">' + escapeHtml(row.email) + '</a></td>' +

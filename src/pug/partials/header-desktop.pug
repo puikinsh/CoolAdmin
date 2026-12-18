@@ -17,110 +17,111 @@ header.header-desktop
             //- Messages dropdown
             .noti__item.js-item-menu(role='button' tabindex='0' aria-haspopup='true' aria-label='Messages')
               i.fa-solid.fa-comment-dots
-              span.quantity 1
+              span.quantity 2
               .mess-dropdown.js-dropdown
                 .mess__title
-                  p You have 2 news message
-                .mess__item
+                  p You have 2 messages
+                a.mess__item(href='index.html?tool=chat')
                   .image.img-cir.img-40
                     img(src='images/icon/avatar-06.jpg' alt='Michelle Moreno')
                   .content
                     h6 Michelle Moreno
-                    p Have sent a photo
+                    p Sent a photo
                     span.time 3 min ago
-                .mess__item
+                a.mess__item(href='index.html?tool=chat')
                   .image.img-cir.img-40
                     img(src='images/icon/avatar-04.jpg' alt='Diane Myers')
                   .content
                     h6 Diane Myers
-                    p You are now connected on message
+                    p Now connected
                     span.time Yesterday
                 .mess__footer
-                  a(href='#') View all messages
+                  a(href='index.html?tool=chat') View all messages
             //- Emails dropdown
             .noti__item.js-item-menu(role='button' tabindex='0' aria-haspopup='true' aria-label='Emails')
               i.fa-solid.fa-envelope
-              span.quantity 1
+              span.quantity 3
               .email-dropdown.js-dropdown
                 .email__title
-                  p You have 3 New Emails
-                .email__item
+                  p You have 3 emails
+                a.email__item(href='inbox.html')
                   .image.img-cir.img-40
                     img(src='images/icon/avatar-06.jpg' alt='Cynthia Harvey')
                   .content
                     p Meeting about new dashboard...
                     span Cynthia Harvey, 3 min ago
-                .email__item
+                a.email__item(href='inbox.html')
                   .image.img-cir.img-40
                     img(src='images/icon/avatar-05.jpg' alt='Cynthia Harvey')
                   .content
                     p Meeting about new dashboard...
                     span Cynthia Harvey, Yesterday
-                .email__item
+                a.email__item(href='inbox.html')
                   .image.img-cir.img-40
                     img(src='images/icon/avatar-04.jpg' alt='Cynthia Harvey')
                   .content
                     p Meeting about new dashboard...
                     span Cynthia Harvey, January 15, 2025
                 .email__footer
-                  a(href='#') See all emails
+                  a(href='inbox.html') See all emails
             //- Notifications dropdown
             .noti__item.js-item-menu(role='button' tabindex='0' aria-haspopup='true' aria-label='Notifications')
               i.fa-solid.fa-bell
               span.quantity 3
               .notifi-dropdown.js-dropdown
                 .notifi__title
-                  p You have 3 Notifications
-                .notifi__item
+                  p 3 unread
+                  button(type='button' data-read-all) Mark all read
+                a.notifi__item(href='index.html?tool=projects' data-activity='review')
                   .bg-c1.img-cir.img-40
-                    i.fa-solid.fa-envelope-open
+                    i.fa-solid.fa-at
                   .content
-                    p You got a email notification
-                    span.date January 15, 2025 14:30
-                .notifi__item
+                    p Diane requested a review
+                    span.date 14 min ago
+                a.notifi__item(href='index.html?tool=automations' data-activity='backup')
                   .bg-c2.img-cir.img-40
-                    i.fa-solid.fa-id-card
+                    i.fa-solid.fa-circle-check
                   .content
-                    p Your account has been blocked
-                    span.date January 15, 2025 14:30
-                .notifi__item
+                    p Backup completed
+                    span.date 1 hour ago
+                a.notifi__item(href='index.html?tool=billing' data-activity='storage')
                   .bg-c3.img-cir.img-40
                     i.fa-solid.fa-file-lines
                   .content
-                    p You got a new file
-                    span.date January 15, 2025 14:30
+                    p Storage at 82%
+                    span.date 2 hours ago
                 .notifi__footer
-                  a(href='#') All notifications
+                  a(href='notifications.html') All notifications
           //- Account menu
           .account-wrap
             .account-item.clearfix.js-item-menu(role='button' tabindex='0' aria-haspopup='true' aria-label='Account menu')
               .image
                 img(src='images/icon/avatar-01.jpg' alt='John Doe')
               .content
-                a.js-acc-btn(href='#') john doe
+                span.js-acc-btn John Doe
               .account-dropdown.js-dropdown
                 .info.clearfix
                   .image
-                    a(href='#')
+                    a(href='profile.html')
                       img(src='images/icon/avatar-01.jpg' alt='John Doe')
                   .content
                     h5.name
-                      a(href='#') john doe
+                      a(href='profile.html') John Doe
                     span.email johndoe@example.com
                 .account-dropdown__body
                   .account-dropdown__item
-                    a(href='#')
+                    a(href='profile.html')
                       i.fa-solid.fa-user
                       | Account
                   .account-dropdown__item
-                    a(href='#')
+                    a(href='index.html?tool=theme')
                       i.fa-solid.fa-gear
-                      | Setting
+                      | Settings
                   .account-dropdown__item
-                    a(href='#')
+                    a(href='index.html?tool=billing')
                       i.fa-solid.fa-sack-dollar
                       | Billing
                 .account-dropdown__footer
-                  a(href='#')
+                  a(href='login.html')
                     i.fa-solid.fa-power-off
-                    | Logout
+                    | Demo sign-in

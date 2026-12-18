@@ -2,7 +2,7 @@
 
 ![CoolAdmin dashboard](screenshots/cooladmin-bootstrap-dashboard-2.png)
 
-[![Version](https://img.shields.io/badge/version-3.5.1-4272d7)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.6.0-4272d7)](CHANGELOG.md)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.9-7952b3)](https://getbootstrap.com/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE.md)
 
@@ -11,13 +11,23 @@ CoolAdmin is a free, MIT-licensed Bootstrap 5 dashboard template with **35 stati
 - [Live demo](https://preview.colorlib.com/theme/cooladmin/)
 - [Website and documentation](https://cooladmin.colorlib.com/)
 - [Download ZIP](https://downloads.colorlib.com/theme/cooladmin.zip)
-- [Release notes](docs/releases/v3.5.1.md) · [Full changelog](CHANGELOG.md) · [Contributor guide](AGENTS.md)
+- [Release notes](docs/releases/v3.6.0.md) · [Full changelog](CHANGELOG.md) · [Contributor guide](AGENTS.md)
 
-## What's new in v3.5.1 — November 16, 2026
+## Try the CoolAdmin dashboard
 
-- Updated vendored Bootstrap to 5.3.9 and Chart.js to 4.6.1; FullCalendar 7.1.5, Vite 8.3.8, Sass 1.108.2, concurrently 10.0.7, and Chokidar 6.0.0.
-- Contributor Node requirement is now >=22.22 (Chokidar 6); built pages still need no Node.
-- All 35 pages re-verified at 1440 px and 390 px with zero console errors or failed requests. `npm audit`: 0 vulnerabilities.
+Add a task with a priority in My tasks. Complete it and reload the dashboard to check its saved state. Open **Team workload** in Reports and select **Ask analyst** to explore the sample data.
+
+**[CoolAdmin 3.6.0](https://github.com/puikinsh/CoolAdmin/releases/tag/v3.6.0)** · [Try Team capacity](https://preview.colorlib.com/theme/cooladmin/index.html?tool=focus) · [33 components](https://cooladmin.colorlib.com/components/) · [Page builder](https://preview.colorlib.com/theme/cooladmin/index.html?tool=templates) · [Guides](https://cooladmin.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting HTML and running the browser tests.
+
+## What's new in v3.6.0 — December 18, 2026
+
+- Open **Team capacity** from the original menu. Change the task limit for a member. Reassign an open project task in the second table and see both workloads change. The board uses the same assignment.
+- Customize the dashboard layout and save named views. Switch between light and dark themes, English, Spanish and Arabic with right-to-left layout.
+- Build a page with up to 24 blocks from 33 components. Save editable JSON or export standalone HTML with local interactions.
+- Turn a message into a task, reschedule it from a project calendar and export an ICS file. Review activity, restore drafts and preview invoices using sample records.
+- Explore reports and ask the offline analyst about the underlying data. Keep credentials on the server when adding a model provider.
 
 ## Pages and features
 
@@ -25,7 +35,7 @@ The dashboard layouts cover operations (`index.html`), sales (`index2.html`), ma
 
 Shared interactions include a **Ctrl+K / Cmd+K command palette with substring search**, toast notifications, six persistent accent-color presets, mobile navigation, and dashboard loading skeletons. The command palette's `COMMANDS` array is maintained separately from sidebar navigation.
 
-**Integration boundaries:** sample forms and auth pages need a backend for real persistence, authentication, payments, or email. Six accent presets ship; the app overlay does not provide a complete dark theme. Legacy Bootstrap dark tokens cover only part of the styles. Inter loads from `rsms.me`; the map page also uses Leaflet's CDN assets and external map tiles.
+**Integration boundaries:** sample forms and auth pages need a backend for real persistence, authentication, payments, or email. Use display preferences for dark mode, color accents and language. Inter loads from `rsms.me`; the map page also uses Leaflet's CDN assets and external map tiles.
 
 ## Quick start — no build required
 
@@ -77,7 +87,7 @@ scripts/                      Build helpers
 
 ## Dependencies
 
-Stable npm releases verified on November 16, 2026:
+The lockfile and checked-in runtime files specify these versions.
 
 | Library/tool | Version | Location/use |
 | --- | --- | --- |
@@ -87,12 +97,12 @@ Stable npm releases verified on November 16, 2026:
 | Font Awesome Free | 7.3.1 | Vendored CSS and WOFF2 fonts |
 | Hamburgers | 1.2.1 | Vendored CSS |
 | Leaflet | 1.9.4 | Map-only CDN imports with integrity hashes |
-| Chokidar | 6.0.0 | Pug source watching |
-| concurrently | 10.0.7 | Development process orchestration |
+| Chokidar | 6.0.1 | Pug source watching |
+| concurrently | 10.1.0 | Development process orchestration |
 | Pug | 3.0.4 | Template compilation |
-| Sass | 1.108.2 | SCSS compilation |
-| Vite | 8.3.8 | Development server |
-| Terser | 5.51.2 | Calendar script minification |
+| Sass | 1.109.0 | SCSS compilation |
+| Vite | 8.4.4 | Development server |
+| Terser | 5.51.4 | Calendar script minification |
 
 When upgrading FullCalendar, rebuild its vendor files, update the versioned paths in `src/pug/pages/calendar.pug` and documentation, and remove the superseded vendor directory. Preserve license notices. Other vendored libraries are checked separately from `npm outdated`.
 
@@ -100,7 +110,7 @@ When upgrading FullCalendar, rebuild its vendor files, update the versioned path
 
 `npm run check` covers local HTML/CSS asset references, conditional chart loading, calendar distribution/version, Pug build timestamps and errors, watcher add/change/unlink recovery, and repeated dashboard refresh chart cleanup. There is no coverage threshold or configured linter/formatter.
 
-For v3.5.1, all 35 pages were checked in Chromium at **1440 px** and **390 px** with no console errors or failed requests. Calendar Month/Week/Day/List views, chart rendering, repeated refreshes, palette keyboard controls, accent themes, and mobile navigation were exercised. `npm audit` reported **zero vulnerabilities**; `npm outdated` reported no outdated direct npm packages. These are dated checks, not ongoing guarantees.
+Run the browser checks in [DASHBOARD.md](DASHBOARD.md) to verify the dashboard tools, saved layouts, components and native interactions.
 
 Validate your production browsers and backend integrations separately. No Lighthouse or Core Web Vitals score is claimed for this release.
 

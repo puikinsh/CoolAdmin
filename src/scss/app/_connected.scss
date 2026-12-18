@@ -1,0 +1,61 @@
+// User-set dark mode applies to all dashboard pages and tools.
+html[data-bs-theme="dark"] body.app {
+    --m-bg: #101725;
+    --m-surface: #1d2739;
+    --m-surface-2: #252f43;
+    --m-border: #41506a;
+    --m-border-soft: #343f55;
+    --m-divider: #354156;
+    --m-text: #f0f5ff;
+    --m-text-muted: #c0cde0;
+    --m-text-faint: #a7b9d1;
+    --m-c1: #91baff;
+    --m-c1-soft: #1c365d;
+    --m-c2-soft: #133a39;
+    --m-c3-soft: #442e25;
+    --m-c4-soft: #422042;
+    --m-success-soft: #133a39;
+    --m-warning-soft: #442e25;
+    --m-danger-soft: #422042;
+
+    .header-desktop,
+    .header-wrap { background: var(--m-surface) !important; }
+    .m-card, .stat-card, .page-container, .main-content,
+    .header-desktop .account-item .content a { color: var(--m-text); }
+    .theme-switcher__panel a, .dashboard-tasks a { color: var(--m-c1); }
+}
+
+body.app {
+    .notifi-dropdown [data-read-all] {
+        color: var(--m-text-muted);
+        background: none;
+        font-size: 13px;
+        &:disabled { display: none; }
+    }
+
+    .notifi-dropdown .is-unread { border-inline-start: 3px solid var(--m-accent); }
+    .notif-list__body { min-width: 0; overflow-wrap: anywhere; }
+    .notif-list__body:hover { text-decoration: underline; }
+    .notif-list__close { min-width: 32px; min-height: 32px; }
+    .noti__item .quantity[hidden],
+    .notifi-dropdown [hidden],
+    .notif-list [hidden],
+    .m-btn[hidden] { display: none !important; }
+    .js-item-menu .js-acc-btn { display: inline-block; max-width: 145px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .account-dropdown .content { min-width: 0; overflow-wrap: anywhere; }
+    .dashboard-tasks .task-item__meta { flex-wrap: wrap; }
+    .dashboard-tasks input[type="date"] { min-width: 0; }
+}
+
+// The closed floating panel must not intercept taps on the page behind it.
+body.app .theme-switcher {
+    pointer-events: none;
+    .theme-switcher__toggle { pointer-events: auto; }
+}
+
+body.app .account-item .js-acc-btn {
+    font-size: 14px;
+    font-weight: 600;
+    vertical-align: middle;
+    color: var(--m-text);
+}

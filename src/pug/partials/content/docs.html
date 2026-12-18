@@ -1,7 +1,7 @@
                         <div class="page-header">
                             <div>
                                 <h1>Documentation</h1>
-                                <p class="subtitle">Everything you need to customize, extend, and deploy CoolAdmin v3.5.0.</p>
+                                <p class="subtitle">Everything you need to customize, extend, and deploy CoolAdmin v3.6.0.</p>
                             </div>
                             <div class="page-header__actions">
                                 <a href="https://github.com/puikinsh/CoolAdmin" target="_blank" rel="noopener" class="m-btn m-btn--ghost"><i class="fa-brands fa-github"></i> GitHub</a>
@@ -58,7 +58,7 @@ npm run build     # minified calendar assets + HTML + CSS
 npm test          # six Node regression tests
 npm run check     # build and tests</code></pre>
                                     <p>Edit <code>src/pug/pages/</code>, shared templates in <code>src/pug/partials/</code>, and styles in <code>src/scss/</code>. Commit generated HTML/CSS with the source changes. Pug saves are debounced; unchanged pages are not rewritten.</p>
-                                    <p>v3.5.1 uses Vite 8.3.8, Sass 1.108.2, concurrently 10.0.7, Pug 3.0.4, Chokidar 6.0.0, and Terser 5.51.2. FullCalendar 7.1.5 runs on the calendar page; Chart.js 4.6.1 loads only on the five pages with chart canvases.</p>
+                                    <p>v3.6.0 uses Vite 8.4.4, Sass 1.109.0, concurrently 10.1.0, Pug 3.0.4, Chokidar 6.0.1, and Terser 5.51.4. FullCalendar 7.1.5 runs on the calendar page; Chart.js 4.6.1 loads only on the five pages with chart canvases.</p>
                                     <p>The calendar scripts shrink from 803 KB to 341 KB raw (165 KB to 96 KB gzip). Removing Chart.js avoids a 208 KB script request on 23 pages. Dashboard refresh releases old chart instances before replacing canvases. These are asset-size measurements, not page-speed scores.</p>
                                     <p>CI checks Node 22/24, local assets, chart loading, calendar versions, Pug builds/watchers, chart cleanup, and generated output consistency. See <a href="https://cooladmin.colorlib.com/docs/testing-workflow/">the testing guide</a> and <a href="https://cooladmin.colorlib.com/docs/changelog/">release notes</a>.</p>
                                 </section>
@@ -220,9 +220,7 @@ document.body.classList.add('theme-purple');</code></pre>
 
 <section class="docs-section" id="dark-mode">
                                     <h2>Dark mode <a class="anchor" href="#dark-mode" aria-label="Link"><i class="fa-solid fa-link"></i></a></h2>
-                                    <p>Dark-mode tokens are pre-wired but not enabled by default. To enable, set <code>data-bs-theme="dark"</code> on the <code>&lt;html&gt;</code> element:</p>
-                                    <pre><code>&lt;html lang=&quot;en&quot; data-bs-theme=&quot;dark&quot;&gt;</code></pre>
-                                    <p>The <code>:root</code> tokens swap to dark surfaces (<code>--m-bg</code>, <code>--m-surface</code>, <code>--m-text</code>, etc.). Note: a few legacy CoolAdmin styles still use hardcoded colors &mdash; a thorough dark pass is on the roadmap for v3.1.</p>
+                                    <p>Open display preferences to choose Light, Dark or System. The dashboard remembers the selection in your browser. You can also switch to Spanish or Arabic and preview the layout from the <a href="index.html?tool=theme">theme customizer</a>.</p>
                                 </section>
 
                                 <section class="docs-section" id="deploy">

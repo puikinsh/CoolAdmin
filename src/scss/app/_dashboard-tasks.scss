@@ -1,0 +1,54 @@
+body.app .dashboard-tasks {
+    #tasks-title { scroll-margin-top: 6rem; }
+    .m-card__header > div:first-child { flex-basis: auto; }
+    .task-item__meta { color: var(--m-text-muted); }
+
+    #task-composer:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: var(--m-radius);
+        background: var(--m-surface-2);
+    }
+
+    .form-control { flex: 1 1 100%; }
+    .form-select { flex: 1 1 110px; }
+    .task-item__title { min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+    .remove-task {
+        border-radius: var(--m-radius-sm);
+        background: transparent;
+        font-size: 20px;
+        color: var(--m-text-muted);
+        width: 32px;
+        height: 32px;
+
+        &:hover { background: var(--m-danger-soft); }
+    }
+
+    @media (max-width: 480px) {
+        .task-item { flex-wrap: wrap; gap: 4px 10px; }
+        .task-item__title { flex-basis: calc(100% - 32px); }
+        .task-item__meta { margin-inline-start: 28px; }
+    }
+}
+
+@media (min-width: 360px) and (max-width: 575.98px) {
+    body.app .overview-metrics.row-tight {
+        --bs-gutter-x: 12px;
+        row-gap: 12px;
+
+        > [class*="col-"] { width: 50%; margin-bottom: 0; }
+        .stat-card { padding: 12px 10px 0; }
+        .stat-card__icon { width: 24px; height: 24px; font-size: 11px; }
+        .stat-card__label { font-size: 12px; }
+        .stat-card__delta-period { display: none; }
+    }
+
+    body.app .page-header__actions.overview-actions {
+        flex-direction: row;
+        .m-btn { width: auto; min-height: 38px; padding-inline: 8px; }
+    }
+}

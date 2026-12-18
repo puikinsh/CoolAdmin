@@ -8,6 +8,62 @@
 // Chart.js — shared option helpers
 // ---------------------------------------------------------------------------
 
+// Chart.js renders into a bitmap. Re-resolve colors on each preference change.
+// Translate the canvas display only. Exports and filters use the original data.
+function localizeChartLabels(Chart) {
+  const legends = Chart.defaults.plugins.legend.labels;
+  const generate = legends.generateLabels;
+  const ticks = Chart.defaults.scales.category.ticks;
+  const format = ticks.callback;
+  const labels = {
+    products: ['Productos', 'المنتجات'],
+    services: ['Servicios', 'الخدمات'],
+    sales: ['Ventas', 'المبيعات'],
+    revenue: ['Ingresos', 'الإيرادات'],
+    profit: ['Beneficio', 'الأرباح'],
+    visits: ['Visitas', 'الزيارات'],
+    pageviews: ['Páginas vistas', 'مشاهدات الصفحات'],
+    'new users': ['Nuevos usuarios', 'المستخدمون الجدد']
+  };
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function localize(value) {
+    const lang = document.documentElement.lang;
+    if (lang === 'en' || typeof value !== 'string') {
+      return value;
+    }
+    const month = months.indexOf(value);
+    if (month >= 0) {
+      return new Date(2026, month, 1).toLocaleString(lang, { month: 'short' });
+    }
+    if (/^Day \d+$/.test(value)) {
+      return value.replace('Day', lang === 'ar' ? 'اليوم' : 'Día');
+    }
+    return labels[value.toLowerCase()]?.[lang === 'es' ? 0 : 1] || value;
+  }
+  ticks.callback = function (...args) {
+    return localize(format.apply(this, args));
+  };
+  legends.generateLabels = function (...args) {
+    return generate.apply(this, args).map(item => ({ ...item, text: localize(item.text) }));
+  };
+}
+
+
+const chartInk = () => document.documentElement.dataset.bsTheme === 'dark' ? '#b0bfd3' : '#526179';
+const chartRule = () => document.documentElement.dataset.bsTheme === 'dark' ? '#36455a' : '#e5eaf1';
+if (window.Chart?.defaults) {
+  localizeChartLabels(Chart);
+  function syncChartTheme() {
+    Chart.defaults.color = chartInk();
+    Chart.defaults.borderColor = chartRule();
+    Chart.defaults.locale = document.documentElement.lang;
+    Chart.defaults.plugins.legend.rtl = document.documentElement.dir === 'rtl';
+    Object.values(Chart.instances).forEach(chart => chart.update('none'));
+  }
+  syncChartTheme();
+  window.addEventListener('legacychange', syncChartTheme);
+}
+
 const POPPINS = 'Poppins';
 const MONTHS_SHORT = ['January', 'February', 'March', 'April', 'May', 'June'];
 const MONTHS_LONG  = [...MONTHS_SHORT, 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -300,7 +356,7 @@ withCanvas('recent-rep2-chart', (ctx) => {
       scales: {
         x: { grid: { display: false }, ticks: { font: { family: POPPINS, size: 12 } } },
         y: {
-          grid: { borderDash: [3, 3], color: '#e0e0e0', drawOnChartArea: true },
+          grid: { borderDash: [3, 3], color: chartRule, drawOnChartArea: true },
           ticks: { beginAtZero: true, maxTicksLimit: 6, font: { family: POPPINS, size: 12 } },
         },
       },
@@ -351,7 +407,7 @@ withCanvas('recent-rep3-chart', (ctx) => {
       scales: {
         x: { grid: { display: false }, ticks: { font: { family: POPPINS, size: 12 } } },
         y: {
-          grid: { borderDash: [3, 3], color: '#e0e0e0' },
+          grid: { borderDash: [3, 3], color: chartRule },
           ticks: { beginAtZero: true, maxTicksLimit: 6, font: { family: POPPINS, size: 12 } },
         },
       },
@@ -573,7 +629,7 @@ withCanvas('primary-chart', (ctx) => {
             boxHeight: 6,
             padding: 16,
             font: { family: INTER, size: 12 },
-            color: '#475569',
+            color: chartInk,
           },
         },
         tooltip: {
@@ -587,18 +643,18 @@ withCanvas('primary-chart', (ctx) => {
           border: { display: false },
           ticks: {
             font: { family: INTER, size: 11 },
-            color: '#94a3b8',
+            color: chartInk,
             maxRotation: 0,
             autoSkip: true,
             maxTicksLimit: 8,
           },
         },
         y: {
-          grid: { color: '#eef0f3', drawBorder: false },
+          grid: { color: chartRule, drawBorder: false },
           border: { display: false },
           ticks: {
             font: { family: INTER, size: 11 },
-            color: '#94a3b8',
+            color: chartInk,
             maxTicksLimit: 5,
             callback: (v) => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v),
           },
@@ -665,14 +721,14 @@ withCanvas('pipeline-funnel', (ctx) => {
       },
       scales: {
         x: {
-          grid: { color: '#eef0f3', drawBorder: false },
+          grid: { color: chartRule, drawBorder: false },
           border: { display: false },
-          ticks: { color: '#94a3b8', font: { family: INTER, size: 11 } },
+          ticks: { color: chartInk, font: { family: INTER, size: 11 } },
         },
         y: {
           grid: { display: false, drawBorder: false },
           border: { display: false },
-          ticks: { color: '#475569', font: { family: INTER, size: 12, weight: '500' } },
+          ticks: { color: chartInk, font: { family: INTER, size: 12, weight: '500' } },
         },
       },
     },
@@ -711,15 +767,15 @@ withCanvas('traffic-trend', (ctx) => {
       interaction: { intersect: false, mode: 'index' },
       plugins: {
         legend: { display: true, position: 'top', align: 'end',
-          labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 6, boxHeight: 6, padding: 16, font: { family: INTER, size: 12 }, color: '#475569' } },
+          labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 6, boxHeight: 6, padding: 16, font: { family: INTER, size: 12 }, color: chartInk } },
         tooltip: { ...modernTooltip,
           callbacks: { label: (item) => `${item.dataset.label}: ${Number(item.raw).toLocaleString()}` } },
       },
       scales: {
         x: { grid: { display: false }, border: { display: false },
-          ticks: { font: { family: INTER, size: 11 }, color: '#94a3b8', maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
-        y: { grid: { color: '#eef0f3', drawBorder: false }, border: { display: false },
-          ticks: { font: { family: INTER, size: 11 }, color: '#94a3b8', maxTicksLimit: 5,
+          ticks: { font: { family: INTER, size: 11 }, color: chartInk, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
+        y: { grid: { color: chartRule, drawBorder: false }, border: { display: false },
+          ticks: { font: { family: INTER, size: 11 }, color: chartInk, maxTicksLimit: 5,
             callback: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v } },
       },
     },
@@ -746,7 +802,7 @@ withCanvas('traffic-sources', (ctx) => {
       animation: { animateScale: true, animateRotate: true },
       plugins: {
         legend: { display: true, position: 'bottom',
-          labels: { usePointStyle: true, pointStyle: 'circle', padding: 12, font: { family: INTER, size: 12 }, color: '#475569' } },
+          labels: { usePointStyle: true, pointStyle: 'circle', padding: 12, font: { family: INTER, size: 12 }, color: chartInk } },
         tooltip: { ...modernTooltip,
           callbacks: { label: (item) => `${item.label}: ${item.formattedValue}%` } },
       },
@@ -879,73 +935,112 @@ function initThemeSwitcher() {
     { id: 'graphite', label: 'Graphite', color: '#334155' },
   ];
   const STORAGE_KEY = 'cooladmin.theme';
+  const brandKey = 'cooladmin-desk-appearance-v1';
+  const modeKey = 'cooladmin-desk-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
 
-  // Apply persisted choice (or default to blue)
-  const saved = (function () {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
-  })();
-  let active = THEMES.find((t) => t.id === saved) || THEMES[0];
-  applyTheme(active.id);
+  function get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function put(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Session preview only. */ }
+  }
+  function getBrand() {
+    try { return JSON.parse(get(brandKey)) || {}; } catch { return {}; }
+  }
+  // Migrate old preset choices once. Workspace reset removes its appearance
+  // record, so a previous preset must never reappear after that reset.
+  const legacy = THEMES.find(theme => theme.id === get(STORAGE_KEY));
+  function savePreset(theme) {
+    put(brandKey, JSON.stringify({
+      font: 'inter', density: 'regular', sidebar: 'ink', ...getBrand(), accent: theme.color.toUpperCase(),
+    }));
+    put(STORAGE_KEY, theme.id);
+    put('cooladmin.theme.migrated', '1');
+  }
+  if (legacy && !get(brandKey) && !get('cooladmin.theme.migrated')) savePreset(legacy);
 
-  // Build the floating widget
   const wrap = document.createElement('div');
   wrap.className = 'theme-switcher';
   wrap.innerHTML = `
-    <div class="theme-switcher__panel" role="dialog" aria-label="Theme picker">
+    <div class="theme-switcher__panel" role="dialog" aria-label="Theme picker" inert>
       <p class="theme-switcher__title">Accent color</p>
       <div class="theme-switcher__grid"></div>
+      <button class="m-btn m-btn--ghost w-100 mt-3" type="button" data-color-mode></button>
+      <a class="d-block text-center small mt-3" href="index.html?tool=theme">Customize appearance</a>
     </div>
     <button class="theme-switcher__toggle" type="button" aria-label="Change theme color" aria-expanded="false">
       <i class="fa-solid fa-palette" aria-hidden="true"></i>
     </button>
   `;
-  document.body.appendChild(wrap);
-
+  document.querySelector('.header-wrap .header-button')?.prepend(wrap);
   const grid = wrap.querySelector('.theme-switcher__grid');
-  THEMES.forEach((t) => {
-    const btn = document.createElement('button');
-    btn.className = 'theme-switcher__swatch';
-    btn.type = 'button';
-    btn.dataset.theme = t.id;
-    if (t.id === active.id) btn.classList.add('is-active');
-    btn.setAttribute('aria-label', `Use ${t.label} theme`);
-    btn.innerHTML = `
+  const mode = wrap.querySelector('[data-color-mode]');
+  const toggle = wrap.querySelector('.theme-switcher__toggle');
+  const panel = wrap.querySelector('.theme-switcher__panel');
+
+  function apply(accent = getBrand().accent, preference = window.legacyPreferences?.mode ?? get(modeKey)) {
+    const color = /^#[0-9a-f]{6}$/i.test(accent) ? accent.toLowerCase() : THEMES[0].color;
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    document.documentElement.dataset.bsTheme = dark ? 'dark' : 'light';
+    mode.textContent = dark ? 'Use light mode' : 'Use dark mode';
+    const current = THEMES.find(theme => theme.color === color);
+    body.classList.remove(...THEMES.map(theme => 'theme-' + theme.id));
+    if (current) body.classList.add('theme-' + current.id);
+    for (const swatch of grid.children) {
+      const active = swatch.dataset.theme === current?.id;
+      swatch.classList.toggle('is-active', active);
+      swatch.setAttribute('aria-pressed', String(active));
+    }
+    const rgb = color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    body.style.setProperty('--m-accent', color);
+    body.style.setProperty('--m-accent-rgb', rgb.join(', '));
+    body.style.setProperty('--m-accent-hover', 'color-mix(in srgb, var(--m-accent), black 15%)');
+    body.style.setProperty('--m-accent-soft', 'color-mix(in srgb, var(--m-accent) 14%, var(--m-surface))');
+  }
+  THEMES.forEach(t => {
+    const button = document.createElement('button');
+    button.className = 'theme-switcher__swatch';
+    button.type = 'button';
+    button.dataset.theme = t.id;
+    button.setAttribute('aria-label', 'Use ' + t.label + ' theme');
+    button.innerHTML = `
       <span class="theme-switcher__swatch-color" style="background:${t.color};"></span>
       <span class="theme-switcher__swatch-label">${t.label}</span>
     `;
-    btn.addEventListener('click', () => {
-      active = t;
-      applyTheme(t.id);
-      try { localStorage.setItem(STORAGE_KEY, t.id); } catch (_) {}
-      grid.querySelectorAll('.theme-switcher__swatch').forEach((b) => b.classList.toggle('is-active', b.dataset.theme === t.id));
-      if (window.toast) window.toast.success(`Switched to ${t.label}`);
+    button.addEventListener('click', () => {
+      savePreset(t);
+      apply(t.color);
+      window.toast?.success('Switched to ' + t.label);
     });
-    grid.appendChild(btn);
+    grid.appendChild(button);
   });
-
-  const toggle = wrap.querySelector('.theme-switcher__toggle');
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    wrap.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', wrap.classList.contains('is-open'));
+  apply();
+  mode.addEventListener('click', () => {
+    const next = document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+    window.legacyPreferences.setMode(next);
   });
-  document.addEventListener('click', (e) => {
-    if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) {
-      wrap.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
+  window.addEventListener('legacychange', ({ detail }) => apply(undefined, detail.theme));
+  window.addEventListener('pageshow', event => { if (event.persisted) apply(); });
+  window.addEventListener('storage', event => {
+    if (!event.key || [brandKey, modeKey].includes(event.key)) apply();
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
-      wrap.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  function applyTheme(id) {
-    body.classList.remove(...THEMES.map((t) => `theme-${t.id}`));
-    body.classList.add(`theme-${id}`);
+  function open(visible) {
+    wrap.classList.toggle('is-open', visible);
+    toggle.setAttribute('aria-expanded', String(visible));
+    panel.inert = !visible;
+    if (visible) grid.querySelector('.is-active, button')?.focus();
   }
+  toggle.addEventListener('click', () => open(!wrap.classList.contains('is-open')));
+  document.addEventListener('click', event => {
+    if (!wrap.contains(event.target)) open(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && wrap.classList.contains('is-open')) {
+      open(false);
+      toggle.focus();
+    }
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1020,6 +1115,10 @@ function initToastSystem() {
 // ---------------------------------------------------------------------------
 function initCommandPalette() {
   const COMMANDS = [
+    ...Array.from(document.querySelectorAll('.navbar-sidebar a[href*="?tool="]'), link => ({
+      section: 'Tools', title: link.textContent.trim(), href: link.getAttribute('href'),
+      sub: 'CoolAdmin', icon: 'fa-layer-group'
+    })),
     { section: 'Pages', title: 'Dashboard',         sub: 'Main overview',           href: 'index.html',     icon: 'fa-tachometer-alt' },
     { section: 'Pages', title: 'Sales pipeline',    sub: 'Index 2',                 href: 'index2.html',    icon: 'fa-handshake' },
     { section: 'Pages', title: 'Marketing analytics', sub: 'Index 3',               href: 'index3.html',    icon: 'fa-chart-line' },
@@ -1086,9 +1185,32 @@ function initCommandPalette() {
     const filtered = q
       ? COMMANDS.filter(c => (c.title + ' ' + (c.sub || '')).toLowerCase().includes(q))
       : COMMANDS;
-    currentList = filtered;
+    if (!window.dashboardFlows || !window.CoolRecords) return display(filtered);
+    const { t } = CoolRecords;
+    const more = {
+      section: t('Search', 'Buscar', 'بحث'),
+      title: t('Search records and pins', 'Buscar registros y favoritos', 'البحث في السجلات والمفضلة'),
+      action: () => window.dashboardFlows.open(query),
+      icon: 'fa-magnifying-glass',
+    };
+    if (!q) return display([more, ...filtered]);
+    display([...filtered, more]);
+    const initial = currentList;
+    window.dashboardRecords(query).then(rows => {
+      // Ignore older requests and preserve the user's keyboard selection.
+      if (!rows.length || currentList !== initial || activeIndex || !overlay.classList.contains('is-open')) return;
+      const records = rows.slice(0, 5).map(row => ({
+        section: row.group, title: row.title.slice(0, 120), sub: row.detail.slice(0, 120),
+        href: row.href, icon: 'fa-file',
+      }));
+      display([...filtered, ...records, more]);
+    });
+  }
+
+  function display(filtered) {
     activeIndex = 0;
     if (!filtered.length) {
+      currentList = [];
       results.innerHTML = '<li class="cmdk-empty">No results.</li>';
       return;
     }
@@ -1104,9 +1226,9 @@ function initCommandPalette() {
       for (const c of items) {
         html += `
           <li>
-            <a class="cmdk-item${idx === activeIndex ? ' is-active' : ''}" data-idx="${idx}" ${c.href ? `href="${c.href}"` : 'href="#"'}>
+            <a class="cmdk-item${idx === activeIndex ? ' is-active' : ''}" data-idx="${idx}" ${c.href ? `href="${escapeHtml(c.href).replaceAll('"', '&quot;')}"` : 'href="#"'}>
               <span class="cmdk-item__icon"><i class="fa-solid ${c.icon}" aria-hidden="true"></i></span>
-              <div class="cmdk-item__body">
+              <div class="cmdk-item__body text-break">
                 <div class="cmdk-item__title">${escapeHtml(c.title)}</div>
                 ${c.sub ? `<div class="cmdk-item__sub">${escapeHtml(c.sub)}</div>` : ''}
               </div>
@@ -1117,6 +1239,8 @@ function initCommandPalette() {
         idx++;
       }
     }
+    // Keep keyboard and pointer selection in the same order as the grouped list.
+    currentList = [...groups.values()].flat();
     results.innerHTML = html;
     results.querySelectorAll('.cmdk-item').forEach((el, i) => {
       el.addEventListener('click', (e) => {
@@ -1171,7 +1295,7 @@ function initCommandPalette() {
   window.cmdk = { open, close };
 
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    if (!e.defaultPrevented && !window.dashboardFlows && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (overlay && overlay.classList.contains('is-open')) close();
       else open();
@@ -1224,9 +1348,10 @@ function initSidebarTooltips() {
     if (!isCollapsedDesktop()) return;
     if (!link.dataset.label) return;
     const t = ensureTip();
-    t.textContent = link.dataset.label;
+    t.textContent = link.textContent.trim() || link.dataset.label;
     const r = link.getBoundingClientRect();
-    t.style.left = `${r.right + 10}px`;
+    const rtl = document.documentElement.dir === 'rtl';
+    t.style.insetInlineStart = (rtl ? window.innerWidth - r.left : r.right) + 10 + 'px';
     t.style.top  = `${r.top + r.height / 2}px`;
     t.classList.add('is-visible');
   }
@@ -1289,7 +1414,10 @@ function initSidebarToggle() {
     // un-collapse doesn't show stale `slideToggle`-applied inline styles
     // or a rotated chevron with no visible labels next to it.
     if (hasClass(body, 'sidebar-collapsed')) {
-      $$('.menu-sidebar .js-arrow.open').forEach((a) => removeClass(a, 'open'));
+      $$('.menu-sidebar .js-arrow.open').forEach((a) => {
+        removeClass(a, 'open');
+        a.setAttribute('aria-expanded', 'false');
+      });
       $$('.menu-sidebar .navbar__sub-list').forEach((sl) => {
         ['display', 'height', 'overflow', 'padding-top', 'padding-bottom',
          'margin-top', 'margin-bottom', 'transition-duration', 'transition-property']
@@ -1318,7 +1446,7 @@ function initSidebarToggle() {
   // Tapping a nav link on mobile should close the drawer.
   $$('.menu-sidebar .navbar__list a, .menu-sidebar .navbar__sub-list a').forEach((link) => {
     on(link, 'click', () => {
-      if (isMobile()) closeMobile();
+      if (isMobile() && !link.classList.contains('js-arrow')) closeMobile();
     });
   });
 
@@ -1364,32 +1492,37 @@ function initTopbarDropdowns() {
   const menu = $$('.js-item-menu');
   if (!menu.length) return;
 
-  let openIndex = -1;
-
-  menu.forEach((item, index) => {
-    on(item, 'click', (e) => {
-      e.preventDefault();
-      const rightSidebar = $('.js-right-sidebar');
-      if (rightSidebar) removeClass(rightSidebar, 'show-sidebar');
-
-      if (index === openIndex) {
-        toggleClass(item, 'show-dropdown');
-        openIndex = -1;
-      } else {
-        menu.forEach((m) => removeClass(m, 'show-dropdown'));
-        toggleClass(item, 'show-dropdown');
-        openIndex = index;
+  function show(current) {
+    menu.forEach(item => {
+      const open = item === current;
+      item.classList.toggle('show-dropdown', open);
+      item.setAttribute('aria-expanded', String(open));
+      item.querySelector('.js-dropdown').inert = !open;
+    });
+  }
+  show(null);
+  menu.forEach(item => {
+    on(item, 'click', event => {
+      if (event.target.closest('.js-dropdown')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      show(item.classList.contains('show-dropdown') ? null : item);
+    });
+    on(item, 'keydown', event => {
+      if (event.key === 'Escape') {
+        show(null);
+        item.focus();
+      } else if (event.target === item && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        item.click();
       }
     });
   });
-
-  on(document.body, 'click', () => {
-    menu.forEach((m) => removeClass(m, 'show-dropdown'));
-    openIndex = -1;
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.show-dropdown')) show(null);
   });
-
-  $$('.js-item-menu, .js-dropdown').forEach((el) => {
-    on(el, 'click', (e) => e.stopPropagation());
+  on(document.body, 'click', event => {
+    if (!event.target.closest('.js-dropdown')) show(null);
   });
 }
 
@@ -1416,13 +1549,35 @@ function initRightSidebar() {
 
 // Expand/collapse arrows in nav sub-lists.
 function initSubListArrows() {
+  const tool = new URLSearchParams(location.search).get('tool');
+  if (tool) {
+    for (const nav of document.querySelectorAll('.navbar-sidebar, .navbar-mobile')) {
+      const current = Array.from(nav.querySelectorAll('a[href*="?tool="]')).find(
+        link => link.getAttribute('href') === 'index.html?tool=' + tool
+      );
+      if (!current) continue;
+      nav.querySelectorAll('li.active').forEach(item => item.classList.remove('active'));
+      nav.querySelectorAll('.js-arrow.open').forEach(arrow => {
+        arrow.classList.remove('open');
+        arrow.nextElementSibling.style.display = 'none';
+      });
+      current.setAttribute('aria-current','page');
+      current.parentNode.classList.add('active');
+      const list = current.closest('.js-sub-list');
+      list.style.display = 'block';
+      list.previousElementSibling.classList.add('open');
+      list.parentNode.classList.add('active');
+    }
+  }
   $$('.js-arrow').forEach((arrow) => {
+    arrow.setAttribute('aria-expanded', String(arrow.classList.contains('open')));
     on(arrow, 'click', function (e) {
       e.preventDefault();
       const arrowIcon = find(this, '.arrow');
       const subList = find(this.parentNode, '.js-sub-list');
       if (arrowIcon) toggleClass(arrowIcon, 'up');
       toggleClass(this, 'open');
+      this.setAttribute('aria-expanded', String(this.classList.contains('open')));
       if (subList) slideToggle(subList, 250);
     });
   });

@@ -46,3 +46,6 @@
 @use 'app/notifications';
 @use 'app/inbox-pane';
 @use 'app/component-extras';
+@use 'app/dashboard-tasks';
+
+@use 'app/connected';

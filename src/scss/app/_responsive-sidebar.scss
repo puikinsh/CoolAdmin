@@ -260,12 +260,14 @@ body.app .menu-sidebar .logo .logo-text {
         max-width: 86vw;
         z-index: 1050;
         transform: translateX(-100%);
-        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+        box-shadow: none;
     }
     body.app.sidebar-open .menu-sidebar {
         transform: translateX(0);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
     }
     body.app .page-container {
+        top: 0; // The fixed topbar is already offset by .main-content.
         padding-left: 0;
     }
     /* Surface the close button on mobile only */
@@ -304,4 +306,3 @@ body.app.sidebar-open .sidebar-backdrop {
 body.app.sidebar-open {
     overflow: hidden;
 }
-

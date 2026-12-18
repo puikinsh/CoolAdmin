@@ -1279,12 +1279,14 @@ body.app .menu-sidebar .logo .logo-text {
     max-width: 86vw;
     z-index: 1050;
     transform: translateX(-100%);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    box-shadow: none;
   }
   body.app.sidebar-open .menu-sidebar {
     transform: translateX(0);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
   }
   body.app .page-container {
+    top: 0;
     padding-left: 0;
   }
   /* Surface the close button on mobile only */
@@ -8398,4 +8400,181 @@ body.app .demo-label {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 6px;
+}
+
+body.app .dashboard-tasks #tasks-title {
+  scroll-margin-top: 6rem;
+}
+body.app .dashboard-tasks .m-card__header > div:first-child {
+  flex-basis: auto;
+}
+body.app .dashboard-tasks .task-item__meta {
+  color: var(--m-text-muted);
+}
+body.app .dashboard-tasks #task-composer:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: var(--m-radius);
+  background: var(--m-surface-2);
+}
+body.app .dashboard-tasks .form-control {
+  flex: 1 1 100%;
+}
+body.app .dashboard-tasks .form-select {
+  flex: 1 1 110px;
+}
+body.app .dashboard-tasks .task-item__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+body.app .dashboard-tasks .remove-task {
+  border-radius: var(--m-radius-sm);
+  background: transparent;
+  font-size: 20px;
+  color: var(--m-text-muted);
+  width: 32px;
+  height: 32px;
+}
+body.app .dashboard-tasks .remove-task:hover {
+  background: var(--m-danger-soft);
+}
+@media (max-width: 480px) {
+  body.app .dashboard-tasks .task-item {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  body.app .dashboard-tasks .task-item__title {
+    flex-basis: calc(100% - 32px);
+  }
+  body.app .dashboard-tasks .task-item__meta {
+    margin-inline-start: 28px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 575.98px) {
+  body.app .overview-metrics.row-tight {
+    --bs-gutter-x: 12px;
+    row-gap: 12px;
+  }
+  body.app .overview-metrics.row-tight > [class*=col-] {
+    width: 50%;
+    margin-bottom: 0;
+  }
+  body.app .overview-metrics.row-tight .stat-card {
+    padding: 12px 10px 0;
+  }
+  body.app .overview-metrics.row-tight .stat-card__icon {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  body.app .overview-metrics.row-tight .stat-card__label {
+    font-size: 12px;
+  }
+  body.app .overview-metrics.row-tight .stat-card__delta-period {
+    display: none;
+  }
+  body.app .page-header__actions.overview-actions {
+    flex-direction: row;
+  }
+  body.app .page-header__actions.overview-actions .m-btn {
+    width: auto;
+    min-height: 38px;
+    padding-inline: 8px;
+  }
+}
+html[data-bs-theme=dark] body.app {
+  --m-bg: #101725;
+  --m-surface: #1d2739;
+  --m-surface-2: #252f43;
+  --m-border: #41506a;
+  --m-border-soft: #343f55;
+  --m-divider: #354156;
+  --m-text: #f0f5ff;
+  --m-text-muted: #c0cde0;
+  --m-text-faint: #a7b9d1;
+  --m-c1: #91baff;
+  --m-c1-soft: #1c365d;
+  --m-c2-soft: #133a39;
+  --m-c3-soft: #442e25;
+  --m-c4-soft: #422042;
+  --m-success-soft: #133a39;
+  --m-warning-soft: #442e25;
+  --m-danger-soft: #422042;
+}
+html[data-bs-theme=dark] body.app .header-desktop,
+html[data-bs-theme=dark] body.app .header-wrap {
+  background: var(--m-surface) !important;
+}
+html[data-bs-theme=dark] body.app .m-card, html[data-bs-theme=dark] body.app .stat-card, html[data-bs-theme=dark] body.app .page-container, html[data-bs-theme=dark] body.app .main-content,
+html[data-bs-theme=dark] body.app .header-desktop .account-item .content a {
+  color: var(--m-text);
+}
+html[data-bs-theme=dark] body.app .theme-switcher__panel a, html[data-bs-theme=dark] body.app .dashboard-tasks a {
+  color: var(--m-c1);
+}
+
+body.app .notifi-dropdown [data-read-all] {
+  color: var(--m-text-muted);
+  background: none;
+  font-size: 13px;
+}
+body.app .notifi-dropdown [data-read-all]:disabled {
+  display: none;
+}
+body.app .notifi-dropdown .is-unread {
+  border-inline-start: 3px solid var(--m-accent);
+}
+body.app .notif-list__body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.app .notif-list__body:hover {
+  text-decoration: underline;
+}
+body.app .notif-list__close {
+  min-width: 32px;
+  min-height: 32px;
+}
+body.app .noti__item .quantity[hidden],
+body.app .notifi-dropdown [hidden],
+body.app .notif-list [hidden],
+body.app .m-btn[hidden] {
+  display: none !important;
+}
+body.app .js-item-menu .js-acc-btn {
+  display: inline-block;
+  max-width: 145px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+body.app .account-dropdown .content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.app .dashboard-tasks .task-item__meta {
+  flex-wrap: wrap;
+}
+body.app .dashboard-tasks input[type=date] {
+  min-width: 0;
+}
+
+body.app .theme-switcher {
+  pointer-events: none;
+}
+body.app .theme-switcher .theme-switcher__toggle {
+  pointer-events: auto;
+}
+
+body.app .account-item .js-acc-btn {
+  font-size: 14px;
+  font-weight: 600;
+  vertical-align: middle;
+  color: var(--m-text);
 }
