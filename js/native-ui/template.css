@@ -1,0 +1,209 @@
+/* The bundled Bootstrap stylesheet is LTR. Mirror its directional utilities
+   only while an RTL language is active. Keep data and code in reading order. */
+html[dir=rtl] :is(.ms-auto, .ms-0, .ms-1, .ms-2, .ms-3, .ms-4, .ms-5) {
+  margin-left: 0 !important;
+  margin-right: var(--rtl-ms) !important;
+}
+html[dir=rtl] :is(.me-auto, .me-0, .me-1, .me-2, .me-3, .me-4, .me-5) {
+  margin-right: 0 !important;
+  margin-left: var(--rtl-me) !important;
+}
+.ms-auto { --rtl-ms: auto; }
+.ms-0 { --rtl-ms: 0; }
+.ms-1 { --rtl-ms: .25rem; }
+.ms-2 { --rtl-ms: .5rem; }
+.ms-3 { --rtl-ms: 1rem; }
+.ms-4 { --rtl-ms: 1.5rem; }
+.ms-5 { --rtl-ms: 3rem; }
+.me-auto { --rtl-me: auto; }
+.me-0 { --rtl-me: 0; }
+.me-1 { --rtl-me: .25rem; }
+.me-2 { --rtl-me: .5rem; }
+.me-3 { --rtl-me: 1rem; }
+.me-4 { --rtl-me: 1.5rem; }
+.me-5 { --rtl-me: 3rem; }
+
+html[dir=rtl] .text-start { text-align: right !important; }
+html[dir=rtl] .text-end { text-align: left !important; }
+html[dir=rtl] .start-0 { left: auto !important; right: 0 !important; }
+html[dir=rtl] .end-0 { right: auto !important; left: 0 !important; }
+html[dir=rtl] .float-start { float: right !important; }
+html[dir=rtl] .float-end { float: left !important; }
+html[dir=rtl] :is(.fa-arrow-right, .bi-arrow-right, .bi-arrow-left)::before {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+html[dir=rtl] :is(code, pre, kbd, [type=email], [type=tel], [type=url], [type=date]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir=rtl] :is(.nav, .navbar-nav, .list-group, .breadcrumb) { padding-inline-start: 0; }
+html[dir=rtl] .breadcrumb-item + .breadcrumb-item { padding: 0 .5rem 0 0; }
+html[dir=rtl] .breadcrumb-item + .breadcrumb-item::before { float: right; padding: 0 0 0 .5rem; }
+html[dir=rtl] .dropdown-menu { text-align: start; }
+html[dir=rtl] .dropdown-menu-end[data-bs-popper] { left: 0; right: auto; }
+html[dir=rtl] .dropdown-toggle::after { margin-left: 0; margin-right: .25em; }
+html[dir=rtl] .form-select {
+  background-position: left .75rem center;
+  padding-left: 2.25rem;
+  padding-right: .75rem;
+}
+html[dir=rtl] .form-check:not(.form-switch) { padding-left: 0; padding-right: 1.5em; }
+html[dir=rtl] .form-check:not(.form-switch) .form-check-input {
+  float: right;
+  margin-left: 0;
+  margin-right: -1.5em;
+}
+html[dir=rtl] .accordion-button::after { margin-left: 0; margin-right: auto; }
+html[dir=rtl] .modal-header .btn-close { margin-inline: auto calc(-.5 * var(--bs-modal-header-padding-x)); }
+html[dir=rtl] .alert-dismissible { padding-inline: var(--bs-alert-padding-x) 3rem; }
+html[dir=rtl] .alert-dismissible .btn-close { left: 0; right: auto; }
+
+html[lang=ar] :is(a, button, label, small, h1, h2, h3, h4, h5, h6, p) { letter-spacing: normal; }
+html[lang=ar] :is(.btn, .dropdown-item, .nav-link) { line-height: 1.6; }
+html:not([lang=en]) :is(.card-header, .card-footer, .btn-toolbar) { flex-wrap: wrap; gap: .5rem; }
+html:not([lang=en]) :is(.dropdown-item, .btn, .nav-link) { white-space: normal; }
+html:not([lang=en]) :is(.card-body, .card-title, .card-header, .breadcrumb, .nav-link) { overflow-wrap: anywhere; }
+html[data-legacy-theme=dark] :is(.text-dark, .text-black) { color: var(--legacy-text) !important; }
+html[data-legacy-theme=dark] :is(.text-muted, .text-secondary) { color: var(--legacy-muted) !important; }
+html[data-legacy-theme=dark] :is(.card, .dropdown-menu, .modal-content, .list-group-item) {
+  --bs-card-border-color: var(--legacy-line);
+  --bs-card-bg: var(--legacy-surface);
+  --bs-card-cap-bg: var(--legacy-surface);
+  --bs-dropdown-bg: var(--legacy-surface);
+  --bs-list-group-bg: var(--legacy-surface);
+  --bs-modal-bg: var(--legacy-surface);
+}
+html[data-legacy-theme=dark] .table { --bs-table-border-color: var(--legacy-line); }
+html[data-legacy-theme=dark] .table:not(.table-dark, [class*="table-"]) {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--legacy-text);
+}
+
+html[data-legacy-theme=dark] :is(.btn-outline-primary, .btn-outline-secondary) {
+  --bs-btn-color: var(--legacy-text);
+  --bs-btn-border-color: var(--legacy-muted);
+  --bs-btn-hover-color: var(--legacy-text);
+  --bs-btn-hover-bg: var(--legacy-raised);
+}
+html[dir=rtl] :is(.btn-group, .input-group) > :first-child:not(:last-child) {
+  border-radius: 0 .4rem .4rem 0 !important;
+}
+html[dir=rtl] :is(.btn-group, .input-group) > :last-child:not(:first-child) {
+  border-radius: .4rem 0 0 .4rem !important;
+}
+html[dir=rtl] .btn-group > .btn:not(:first-child) { margin-left: 0; margin-right: -1px; }
+html[dir=rtl] :is(.btn, .card-header, .nav-link) { letter-spacing: normal; }
+
+/* CoolAdmin uses a 260 px desktop rail and a 72 px collapsed rail.
+   Keep the fixed header lined up with both states. */
+html[dir=rtl] body.app .menu-sidebar {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid rgb(255 255 255 / 8%);
+}
+html[dir=rtl] body.app .sidebar-close { margin-right: auto; margin-left: 0; }
+html[dir=rtl] body.app .navbar-sidebar .navbar__list > li.active > a::before { left: auto; right: -12px; }
+html[dir=rtl] body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow {
+  padding-inline: 12px 32px;
+}
+html[dir=rtl] body.app .navbar-sidebar .navbar__list > li.has-sub > a.js-arrow::after { left: 12px; right: auto; }
+html[dir=rtl] body.app .navbar-sidebar .navbar__list .navbar__sub-list { padding-inline: 30px 0; }
+html[dir=rtl] body.app .navbar-sidebar .navbar__list .navbar__sub-list::before { left: auto; right: 23px; }
+html[dir=rtl] body.app .header-wrap .header-button { margin-left: 0 !important; margin-right: auto !important; }
+html[dir=rtl] body.app .form-header__icon { left: auto; right: 12px; }
+html[dir=rtl] body.app .form-header__hint { left: 8px; right: auto; direction: ltr; }
+html[dir=rtl] body.app .form-header .au-input { padding-inline: 36px 56px; }
+html[dir=rtl] body.app .header-wrap .js-dropdown {
+  left: 0 !important;
+  right: auto !important;
+  text-align: start;
+  transform-origin: top left;
+}
+html[dir=rtl] body.app .m-table :is(td, th) { text-align: start; }
+html[dir=rtl] body.app .m-table :is(td, th).num { text-align: end; }
+html[dir=rtl] body.app .task-item__title { text-align: start; }
+html[dir=rtl] body.app .stat-card__value { unicode-bidi: plaintext; }
+@media (min-width: 992px) {
+  html[dir=rtl] body.app { --rail: 260px; }
+  html[dir=rtl] body.app.sidebar-collapsed { --rail: 72px; }
+  html[dir=rtl] body.app .page-container { padding-inline: var(--rail) 0; }
+  html[dir=rtl] body.app .header-desktop { left: 0; right: var(--rail) !important; }
+}
+@media (max-width: 991.98px) {
+  html[dir=rtl] body.app:not(.sidebar-open) .menu-sidebar { transform: translateX(100%); }
+}
+html:not([lang=en]) body.app :is(.m-card__header, .page-header, .page-header__actions) { flex-wrap: wrap; }
+html:not([lang=en]) body.app :is(.m-btn, .stat-card__label) {
+  white-space: normal;
+  height: auto;
+  line-height: 1.45;
+  padding-block: .4rem;
+  overflow-wrap: anywhere;
+}
+html:not([lang=en]) body.app .m-card__header > * { min-width: 0; overflow-wrap: anywhere; }
+body.app.auth-page .login-wrap { width: 100%; }
+body.app.auth-page .social-login-content::before { background: transparent; }
+html[lang=ar] body.app.auth-page .social-login-content::before { content: 'أو تابع باستخدام'; }
+html[lang=es] body.app.auth-page .social-login-content::before { content: 'O continúa con'; }
+html[data-legacy-theme=dark] body.app {
+  --m-surface: var(--legacy-surface);
+  --m-bg: var(--legacy-bg);
+  --m-text: var(--legacy-text);
+  --m-text-muted: var(--legacy-muted);
+  --m-surface-2: var(--legacy-raised);
+  --m-border: var(--legacy-line);
+  --m-text-faint: var(--legacy-muted);
+}
+html[data-legacy-theme=dark] body.app:is(.auth-page, .error-page) {
+  background: radial-gradient(ellipse at top, #21344f, var(--legacy-bg) 80%);
+}
+html[data-legacy-theme=dark] body.app :is(.login-content, .error-card, .page-wrapper .m-card, .js-dropdown, .m-table) {
+  background-color: var(--m-surface);
+  color: var(--m-text);
+}
+html[data-legacy-theme=dark] body.app :is(.m-btn--ghost, .login-form a, .register-link a, .m-table a) { color: var(--m-c1); }
+html[data-legacy-theme=dark] body.app .m-btn--ghost:hover { background-color: var(--m-surface-2); }
+html[data-legacy-theme=dark] body.app :is(.stat-card__delta--up, .status-pill--success) { color: #6ee7b7; }
+html[data-legacy-theme=dark] body.app :is(.stat-card__delta--down, .status-pill--danger) { color: #fda4af; }
+
+/* Keep the palette available without covering the values below the fold. */
+body.app .header-button .theme-switcher {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: flex;
+  flex: none;
+  margin-inline-end: 4px;
+}
+body.app .theme-switcher .theme-switcher__toggle {
+  width: 36px;
+  height: 36px;
+  color: var(--m-text-muted);
+  background: transparent;
+  box-shadow: none;
+}
+body.app .theme-switcher .theme-switcher__toggle:hover { background: var(--m-surface-2); }
+body.app .theme-switcher__panel {
+  position: fixed;
+  inset: auto;
+  inset-inline-end: 16px;
+  top: 66px;
+  max-height: calc(100dvh - 82px);
+  overflow-y: auto;
+  z-index: 3;
+}
+html[dir=rtl] body.app .stat-card__value { direction: ltr; text-align: right; }
+html[lang=ar] body.app :is(.m-card__subtitle, .stat-card__label, .navbar-sidebar li a, .m-btn, .task-item__title) {
+  font-size: 15px;
+  line-height: 1.55;
+}
+html[data-legacy-theme=dark] body.app :is(.table-earning, .table-data3, .table-data2) tbody {
+  background: var(--m-surface);
+}
+html[data-legacy-theme=dark] body.app {
+  --m-success: #74dfb4;
+  --m-danger: #ffaabd;
+  --m-warning: #ffcb88;
+}

@@ -3,31 +3,24 @@
                         <div class="page-header">
                             <div>
                                 <h1>Dashboard</h1>
-                                <p class="subtitle">Welcome back — here&rsquo;s what&rsquo;s happening across your business today.</p>
+                                <p class="subtitle">Last 30 days &middot; Business overview</p>
                             </div>
-                            <div class="page-header__actions">
-                                <button type="button" class="date-chip" aria-label="Date range: last 30 days">
-                                    <i class="fa-regular fa-calendar"></i>
-                                    Last 30 days
-                                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                                </button>
+                            <div class="page-header__actions overview-actions">
                                 <button type="button" class="m-btn m-btn--ghost" id="dash-refresh-btn" aria-label="Refresh dashboard data">
                                     <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
                                     Refresh
                                 </button>
-                                <button type="button" class="m-btn m-btn--ghost">
-                                    <i class="fa-solid fa-download" aria-hidden="true"></i>
-                                    Export
-                                </button>
-                                <button type="button" class="m-btn m-btn--primary">
-                                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                                    New project
-                                </button>
+                                <a class="m-btn m-btn--ghost" href="index.html?tool=projects">
+                                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Projects
+                                </a>
+                                <a class="m-btn m-btn--primary" href="index.html?tool=customize">
+                                    Customize <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
 
                         <!-- KPI strip -->
-                        <div class="row row-tight">
+                        <div class="row row-tight overview-metrics" data-widget-title="Business metrics">
                             <div class="col-sm-6 col-lg-3">
                                 <article class="stat-card">
                                     <div class="stat-card__head">
@@ -99,7 +92,7 @@
                         </div>
 
                         <!-- Primary chart + activity feed -->
-                        <div class="row row-tight" style="margin-top: 16px;">
+                        <div class="row row-tight" data-widget-title="Revenue and activity" style="margin-top: 16px;">
                             <div class="col-lg-8">
                                 <section class="m-card" aria-labelledby="rev-trend-title" data-skeletonize>
                                     <header class="m-card__header">
@@ -107,9 +100,9 @@
                                             <h2 class="m-card__title" id="rev-trend-title">Revenue trend</h2>
                                             <p class="m-card__subtitle">Daily revenue over the past 30 days, products vs. services.</p>
                                         </div>
-                                        <button type="button" class="m-btn m-btn--ghost" aria-label="More options">
-                                            <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
-                                        </button>
+                                        <a class="m-btn m-btn--ghost" href="index.html?tool=analyst">
+                                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> AI analyst
+                                        </a>
                                     </header>
                                     <div style="height: 280px; position: relative;">
                                         <canvas id="primary-chart"></canvas>
@@ -123,7 +116,7 @@
                                             <h2 class="m-card__title" id="activity-title">Recent activity</h2>
                                             <p class="m-card__subtitle">Latest team updates.</p>
                                         </div>
-                                        <a href="#" class="m-btn m-btn--ghost" style="height:30px; padding:0 10px; font-size:12.5px;">View all</a>
+                                        <a href="notifications.html" class="m-btn m-btn--ghost" style="height:30px; padding:0 10px; font-size:12.5px;">View all</a>
                                     </header>
                                     <ul class="activity-list">
                                         <li class="activity-item">
@@ -167,18 +160,29 @@
                         </div>
 
                         <!-- Tasks + top products -->
-                        <div class="row row-tight" style="margin-top: 16px;">
+                        <div class="row row-tight" data-widget-title="Tasks and products" style="margin-top: 16px;">
                             <div class="col-lg-6">
-                                <section class="m-card" aria-labelledby="tasks-title">
+                                <section class="m-card dashboard-tasks" aria-labelledby="tasks-title">
                                     <header class="m-card__header">
                                         <div>
                                             <h2 class="m-card__title" id="tasks-title">My tasks</h2>
-                                            <p class="m-card__subtitle">5 open · 12 completed this week.</p>
+                                            <p class="m-card__subtitle"><span id="task-count" role="status">4 open · 1 completed</span> · <a href="index.html?tool=projects">Project board</a></p>
                                         </div>
-                                        <button type="button" class="m-btn m-btn--ghost" style="height:30px; padding:0 10px; font-size:12.5px;">
+                                        <button type="button" class="m-btn m-btn--ghost" aria-expanded="false" aria-controls="task-composer">
                                             <i class="fa-solid fa-plus" aria-hidden="true"></i> Add task
                                         </button>
                                     </header>
+                                    <form id="task-composer" hidden>
+                                        <input name="title" type="text" class="form-control" aria-label="Task name" placeholder="What needs doing?" required maxlength="120">
+                                        <select name="priority" class="form-select" aria-label="Priority">
+                                            <option>Low</option>
+                                            <option selected>Medium</option>
+                                            <option>High</option>
+                                        </select>
+                                        <input class="form-control" type="date" name="dueDate" aria-label="Due date (optional)">
+                                        <button class="m-btn m-btn--primary" type="submit">Save task</button>
+                                    </form>
+                                    <p class="m-card__subtitle" role="alert" hidden>Storage unavailable. Changes last only until reload.</p>
                                     <ul class="task-list">
                                         <li class="task-item">
                                             <input type="checkbox" id="task-1" aria-labelledby="task-1-label">
@@ -201,7 +205,7 @@
                                             <label class="task-item__title" id="task-3-label" for="task-3">Update API documentation for v2 endpoints</label>
                                             <div class="task-item__meta">
                                                 <span class="priority-chip priority-chip--low">Low</span>
-                                                <span>Done</span>
+                                                <span>Today</span>
                                             </div>
                                         </li>
                                         <li class="task-item">
@@ -232,6 +236,7 @@
                                         </div>
                                         <a href="table.html" class="m-btn m-btn--ghost" style="height:30px; padding:0 10px; font-size:12.5px;">All products</a>
                                     </header>
+                                    <div class="table-responsive">
                                     <table class="m-table">
                                         <thead>
                                             <tr>
@@ -299,6 +304,7 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                    </div>
                                 </section>
                             </div>
                         </div>
@@ -311,4 +317,3 @@
                                 </div>
                             </div>
                         </div>
-

@@ -120,7 +120,7 @@
                     }).addTo(map);
 
                     // Add markers for each data point
-                    config.data.forEach(point => {
+                    config.data.forEach((point,index) => {
                         const marker = L.circleMarker([point.lat, point.lng], {
                             radius: Math.sqrt(point.value / 200) + 3,
                             fillColor: point.color,
@@ -139,6 +139,18 @@
                         `);
 
                         // Hover effects
+                        const property = document.querySelector('main select[name=property]');
+                        const period = document.querySelector('main select[name=time]');
+                        function filter() {
+                            const visible = !property.selectedIndex || property.selectedIndex === 1+(index%2);
+                            const value = Math.round(point.value/[1,12,365][period.selectedIndex]);
+                            if (visible) marker.addTo(map);
+                            else marker.remove();
+                            marker.setRadius(Math.sqrt(value / 200) + 3);
+                            marker.setPopupContent(point.name+' · $'+value.toLocaleString());
+                        }
+                        property.addEventListener('change',filter);
+                        period.addEventListener('change',filter);
                         marker.on('mouseover', function() {
                             this.setStyle({
                                 fillOpacity: 0.9,

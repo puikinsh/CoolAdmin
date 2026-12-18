@@ -7,7 +7,8 @@ mixin head(meta)
   - const fullTitle = meta.title + ' | ' + suffix
   meta(charset='UTF-8')
   meta(name='viewport' content='width=device-width, initial-scale=1, shrink-to-fit=no')
-  meta(name='generator' content='CoolAdmin 3.5.1')
+  script(src='js/native-ui/prefs.js')
+  meta(name='generator' content='CoolAdmin 3.6.0')
   meta(name='description' content=meta.description)
   title= fullTitle
   if meta.noindex
@@ -31,3 +32,7 @@ mixin head(meta)
 
   link(href='css/theme.css' rel='stylesheet' media='all')
   link(href='css/app.css' rel='stylesheet' media='all')
+  link(href='js/native-ui/base.css' rel='stylesheet')
+  link(href='js/native-ui/template.css' rel='stylesheet')
+  script(src='js/native-ui/labels.js' defer)
+  script(src='js/native-ui/page.js' defer)

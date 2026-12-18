@@ -1,0 +1,33 @@
+export default {
+  slug: 'cooladmin', name: 'CoolAdmin', color: '#3862D2',
+  mount: '#main-content .section__content > .container-fluid',
+  hide: ':scope > .page-header, :scope > .row-tight',
+  widgets: ':scope > .row-tight',
+  card: 'm-card',
+  body: 'm-card__content',
+  heading: 'm-card__title',
+  primary: 'm-btn m-btn--primary',
+  secondary: 'm-btn m-btn--ghost',
+  input: 'form-control',
+  table: 'm-table',
+  title: 'h1 mb-0',
+  destinations: {
+    components: 'button.html',
+    calendar: 'calendar.html',
+    email: 'inbox.html',
+    compose: 'inbox.html#compose',
+    chat: 'index.html?tool=chat',
+    signin: 'login.html',
+    signup: 'register.html',
+    settings: 'profile.html',
+    profile: 'profile.html',
+    notifications: 'notifications.html',
+    invoice: 'invoice.html',
+    pricing: 'pricing.html',
+    kanban: 'kanban.html',
+    analytics: 'index3.html',
+    forms: 'form.html',
+    tables: 'table.html',
+    docs: 'docs.html'
+  }
+};

@@ -1,122 +1,6 @@
 <script>
     (function () {
-        const EMAILS = [
-            {
-                id: 'em1', avatar: 'images/icon/avatar-01.jpg',
-                sender: 'John Doe', email: 'john@acme.co', label: 'work',
-                subject: 'Q2 roadmap is ready for review',
-                preview: "I've added the engineering and design tracks. Let me know what you think before Friday's sync.",
-                time: '12 min', date: 'Today, 2:14 PM',
-                unread: true, starred: true, attachments: [
-                    { name: 'q2-roadmap.pdf', size: '2.4 MB', type: 'pdf' },
-                    { name: 'eng-tracks.xlsx', size: '180 KB', type: 'xls' },
-                ],
-                body: `<p>Hey,</p><p>I've finished the first pass of the <strong>Q2 roadmap</strong>. The engineering and design tracks are spelled out, and I've added rough estimates for each initiative.</p><p>A few things I'd love your input on:</p><ul><li>Whether the auth refactor should stay in Q2 or shift to Q3</li><li>How aggressive we want to be on the analytics rollout</li><li>The proposed dependency between the design system v3 and onboarding flow</li></ul><p>Doc + spreadsheet attached. Let's chat <a href="#">on Friday's sync</a>, but happy to take async feedback before then.</p><p>Thanks,<br>John</p>`,
-            },
-            {
-                id: 'em2', avatar: 'images/icon/avatar-04.jpg',
-                sender: 'Diane Myers', email: 'diane@globex.io', label: 'alert',
-                subject: 'Auth flow refactor — needs review',
-                preview: "PR #2148 is ready. The migration touches user sessions so I'd like a careful look before merging.",
-                time: '34 min', date: 'Today, 1:52 PM',
-                unread: true, starred: false,
-                body: `<p>Quick heads-up — <strong>PR #2148</strong> is ready for review.</p><p>The migration touches our session-token storage, which means we need to be careful about:</p><ol><li>Backwards compatibility during deploy (sessions issued before the migration)</li><li>The downstream effect on our refresh-token flow</li><li>Edge cases around the "remember me" extended sessions</li></ol><p>I've covered the main paths in tests but I'd love a second pair of eyes, especially on the <code>SessionStore.migrate()</code> implementation. Branch is <a href="#">refactor/auth-sessions</a>.</p><p>Aiming to merge by EOW.</p><p>— Diane</p>`,
-            },
-            {
-                id: 'em3', avatar: 'images/icon/avatar-06.jpg',
-                sender: 'Cynthia Harvey', email: 'cynthia@example.com', label: '',
-                subject: 'Replied to your comment on Q1 retro',
-                preview: "Agreed on the action items. Let's schedule a follow-up to scope the deck rebuild.",
-                time: '1 hour', date: 'Today, 1:14 PM',
-                unread: true, starred: true,
-                body: `<p>Cynthia replied to your comment on <strong>Q1 retro</strong>:</p><blockquote>Agreed on the action items. Let's schedule a follow-up to scope the deck rebuild — I think we can knock it out in one focused session if we have all the data we need.</blockquote><p><a href="#">View thread →</a></p>`,
-            },
-            {
-                id: 'em4', avatar: 'images/icon/avatar-02.jpg',
-                sender: 'Robert Taylor', email: 'robert@hooli.com', label: 'work',
-                subject: 'Onboarding wireframes ready',
-                preview: "Final wires are in Figma. Let's walk through them on Wednesday before kicking off dev.",
-                time: '2 hour', date: 'Today, 12:00 PM',
-                unread: true, starred: false, attachments: [
-                    { name: 'onboarding-v3.fig', size: '14 MB', type: 'fig' },
-                ],
-                body: `<p>Hey team,</p><p>Final onboarding wireframes are ready in Figma. I've covered:</p><ul><li>Sign-up → email verification → workspace creation</li><li>Empty-state for first-time users</li><li>The optional tour overlay (we can A/B test this)</li></ul><p>Want to walk through them together on Wednesday? Should take ~45 min. After that I'm clear to hand off to engineering.</p><p>Cheers,<br>Robert</p>`,
-            },
-            {
-                id: 'em5', avatar: 'images/icon/avatar-05.jpg',
-                sender: 'Michelle Moreno', email: 'michelle@umbrella.co', label: '',
-                subject: 'Brand assets uploaded to Figma',
-                preview: 'New logo lockups, illustration kit, and motion stickers are in the "v3" library.',
-                time: '3 hour', date: 'Today, 11:08 AM',
-                unread: true, starred: false,
-                body: `<p>FYI — uploaded the v3 brand library to Figma. Includes:</p><ul><li>Updated logo lockups (light + dark)</li><li>Illustration kit (16 spot illustrations)</li><li>Motion stickers for product onboarding</li></ul><p>Library link: <a href="#">cooladmin/v3</a>. Anyone with edit access can pull components into their files.</p>`,
-            },
-            {
-                id: 'em6', avatar: 'images/icon/avatar-03.jpg',
-                sender: 'Nicholas Martinez', email: 'nick@example.com', label: 'personal',
-                subject: 'Re: dinner Saturday?',
-                preview: "7:30 works. The new place on Hawthorne or back to the usual?",
-                time: 'Yesterday', date: 'Yesterday, 8:42 PM',
-                unread: false, starred: false,
-                body: `<p>7:30 works for me 👍</p><p>The new place on Hawthorne or back to the usual? Either works, just lmk so I can book.</p>`,
-            },
-            {
-                id: 'em7', avatar: 'images/icon/avatar-04.jpg',
-                sender: 'GitHub', email: 'noreply@github.com', label: 'social',
-                subject: '[acme/dashboard] PR #2148 approved by 2 reviewers',
-                preview: 'All checks passing. Ready to merge to main.',
-                time: 'Yesterday', date: 'Yesterday, 5:12 PM',
-                unread: false, starred: true,
-                body: `<p><strong>2 of 2 required approvals received.</strong> All checks passing.</p><p>This pull request is ready to be merged into <code>main</code>.</p><p><a href="#">View pull request →</a></p>`,
-            },
-            {
-                id: 'em8', avatar: 'images/icon/avatar-06.jpg',
-                sender: 'Cynthia Harvey', email: 'cynthia@example.com', label: '',
-                subject: 'Out of office — back Monday',
-                preview: "Please loop in Emma for anything urgent. I'll catch up on email when I'm back.",
-                time: 'Yesterday', date: 'Yesterday, 9:30 AM',
-                unread: false, starred: false,
-                body: `<p>Hi all,</p><p>I'm out of office until <strong>Monday morning</strong>. Please loop in <a href="#">Emma</a> for anything urgent — she has full context on the active workstreams.</p><p>I'll catch up on email when I'm back.</p><p>Cynthia</p>`,
-            },
-            {
-                id: 'em9', avatar: 'images/icon/avatar-02.jpg',
-                sender: 'Stripe', email: 'receipts@stripe.com', label: 'promo',
-                subject: 'Your monthly receipt is available',
-                preview: 'Invoice #INV-2026-04 for $1,248.00 was paid on May 1.',
-                time: '2 days', date: 'May 1, 9:00 AM',
-                unread: false, starred: false, attachments: [
-                    { name: 'invoice-2026-04.pdf', size: '78 KB', type: 'pdf' },
-                ],
-                body: `<p>Receipt for your records.</p><p><strong>Invoice #INV-2026-04</strong><br>Amount: <strong>$1,248.00</strong><br>Paid: May 1, 2026<br>Method: Visa •••• 4242</p><p>Receipt PDF attached for your records.</p>`,
-            },
-            {
-                id: 'em10', avatar: 'images/icon/avatar-01.jpg',
-                sender: 'John Doe', email: 'john@acme.co', label: '',
-                subject: 'Sprint planning notes — sprint 24',
-                preview: 'Capacity, carry-over, and the three priority tracks. Read before Wednesday\'s sync.',
-                time: '2 days', date: 'May 1, 8:14 AM',
-                unread: false, starred: false,
-                body: `<p>Notes from sprint 24 planning. Read these before Wednesday's standup:</p><ol><li><strong>Capacity:</strong> 8 engineers × 0.8 = 6.4 effective seats</li><li><strong>Carry-over:</strong> 12 points (mostly on the auth refactor)</li><li><strong>Priority tracks:</strong> Auth, onboarding, billing</li></ol><p>Full notes in <a href="#">Notion</a>.</p>`,
-            },
-            {
-                id: 'em11', avatar: 'images/icon/avatar-05.jpg',
-                sender: 'Emma Carter', email: 'emma@example.com', label: 'work',
-                subject: '1:1 agenda for Thursday',
-                preview: 'A few things to cover: hiring update, Q3 planning, your career growth track.',
-                time: '3 days', date: 'Apr 30, 4:18 PM',
-                unread: false, starred: false,
-                body: `<p>Hey,</p><p>For our Thursday 1:1, I'd like to cover:</p><ul><li>Hiring update — we have 2 finalists for the senior eng role</li><li>Q3 planning — early thoughts on what to prioritize</li><li>Your career growth track — let's talk about the next level</li></ul><p>Anything else you want to add? I have us at 30 min but happy to extend if needed.</p>`,
-            },
-            {
-                id: 'em12', avatar: 'images/icon/avatar-03.jpg',
-                sender: 'Linear', email: 'noreply@linear.app', label: 'social',
-                subject: '5 issues assigned to you this week',
-                preview: 'ENG-1284, ENG-1290, ENG-1293, ENG-1294, ENG-1297. Earliest due May 18.',
-                time: '5 days', date: 'Apr 28, 7:30 AM',
-                unread: false, starred: false,
-                body: `<p>You have <strong>5 issues</strong> assigned to you this week:</p><ul><li><a href="#">ENG-1284</a> — Fix avatar oval on mobile (due May 18)</li><li><a href="#">ENG-1290</a> — Add Cmd+K palette (due May 22)</li><li><a href="#">ENG-1293</a> — Onboarding wires review</li><li><a href="#">ENG-1294</a> — Brand assets v3 sync</li><li><a href="#">ENG-1297</a> — Sprint retro prep</li></ul><p><a href="#">View all in Linear →</a></p>`,
-            },
-        ];
+        const EMAILS = CoolRecords.sampleMail();
 
         const list = document.getElementById('email-list');
         const reader = document.getElementById('inbox-reader');
@@ -133,15 +17,171 @@
         };
 
         let activeId = null;
+        const {t,all,panel,save,read,emailField,download,localOnly} = CoolActions;
+        const folders = ['inbox','starred','snoozed','sent','drafts','spam','trash','archive'];
+        const tabs = all('.inbox-tab');
+        const selected = new Set();
+        const flags = read('mail-flags',{});
+        const messages = read('messages',[]);
+        const replies = read('replies',{});
+        const buttons = all('.inbox-toolbar button');
+        const [previous,next] = all('.inbox-pagination button');
+        let folder = 'inbox', query = '', ascending = false, page = 0;
+        const size = 8;
+        function hydrate(record) {
+            return {
+                id:record.id, sender:record.email, email:record.email, subject:record.subject,
+                preview:record.message, body:'<p>' + escapeHtml(record.message) + '</p>',
+                avatar:'images/icon/avatar-01.jpg', time:record.time, date:record.time,
+                folder:record.folder, outgoing:true
+            };
+        }
+        EMAILS.unshift(...messages.map(hydrate));
+        EMAILS.forEach(em => {
+            const saved = flags[em.id];
+            em.folder = saved?.folder || em.folder || 'inbox';
+            em.starred = saved?.starred ?? em.starred;
+            em.unread = saved?.unread ?? em.unread;
+        });
+        function inside(em, where) {
+            return where === 'starred' ? em.starred && em.folder !== 'trash' : em.folder === where;
+        }
+        function changeFolder(where) {
+            folder = where;
+            query = '';
+            page = 0;
+            selected.clear();
+            tabs.forEach((tab,i) => tab.classList.toggle('is-active',folders[i] === where));
+            resetReader();
+            closeReader();
+            renderList();
+        }
+        function storeMessage(record,where,automatic = false) {
+            const message = {
+                id:record.id || 'local-' + Date.now(),
+                email:record.email,subject:record.subject,message:record.message,
+                time:new Date().toLocaleString(),folder:where
+            };
+            for (const array of [messages,EMAILS]) {
+                const index = array.findIndex(row => row.id === message.id);
+                if (index >= 0) array.splice(index,1);
+            }
+            messages.unshift(message);
+            EMAILS.unshift(hydrate(message));
+            save('messages',messages);
+            if (automatic) return renderList();
+            clearDraftLink(message.id);
+            changeFolder(where);
+        }
+        function clearDraftLink(id) {
+            const url = new URL(location.href);
+            if (!id || url.searchParams.get('draft') !== id) return;
+            url.searchParams.delete('draft');
+            history.replaceState(history.state,'',url);
+        }
+        function write(record = {}) {
+            const form = panel(t('Compose','Redactar','إنشاء'),[
+                ['email',emailField,'email',record.email],
+                ['subject',t('Subject','Asunto','الموضوع'),'text',record.subject],
+                ['message',t('Message','Mensaje','رسالة'),'textarea',record.message]
+            ],data => storeMessage({...data,id:record.id},'sent'),t('Send','Enviar','إرسال'),localOnly);
+            const draft = document.createElement('button');
+            draft.type = 'button';
+            draft.className = 'btn btn-outline-primary';
+            draft.textContent = t('Save draft','Guardar borrador','حفظ المسودة');
+            draft.onclick = () => {
+                const data = Object.fromEntries(new FormData(form));
+                if (!data.email && !data.subject && !data.message) return;
+                form.closest('dialog').close();
+                storeMessage({...data,id:record.id},'drafts');
+            };
+            form.lastElementChild.prepend(draft);
+            const dialog = form.closest('dialog');
+            form.addEventListener('input', () => {
+                if (!record.id) record.id = 'local-' + Date.now();
+                const data = Object.fromEntries(new FormData(form));
+                storeMessage({...data,id:record.id},'drafts',true);
+                const url = new URL(location.href);
+                if (url.searchParams.get('draft') !== record.id) {
+                    url.searchParams.set('draft',record.id);
+                    history.replaceState(history.state,'',url);
+                }
+            });
+            dialog.addEventListener('close', () => clearDraftLink(record.id), {once:true});
+        }
+        tabs.forEach((tab,i) => tab.onclick = event => {
+            event.preventDefault();
+            changeFolder(folders[i]);
+        });
+        buttons[0].onclick = document.getElementById('inbox-refresh-btn').onclick = () => location.reload();
+        buttons[1].onclick = () => {
+            EMAILS.filter(em => selected.size ? selected.has(em.id) : inside(em,folder)).forEach(em => em.unread=false);
+            selected.clear();
+            renderList();
+        };
+        buttons[2].onclick = () => panel(t('Filter','Filtrar','تصفية'),[
+            ['query',t('Search','Buscar','بحث'),'search',query,true]
+        ],data => {query=data.query;page=0;renderList()});
+        buttons[3].onclick = () => {ascending=!ascending;page=0;renderList()};
+        previous.onclick = () => {page--;renderList()};
+        next.onclick = () => {page++;renderList()};
+        document.getElementById('inbox-compose-btn').onclick = () => write();
+
+
 
         function escapeHtml(s) {
             const d = document.createElement('div'); d.textContent = String(s);
-            return d.innerHTML;
+            return d.innerHTML.replaceAll('"','&quot;');
         }
 
+        const mailTools = document.createElement('div');
+        mailTools.className = 'd-flex align-items-center gap-2 flex-wrap py-2';
+        const unreadOnly = document.createElement('input');
+        unreadOnly.type = 'checkbox';
+        const label = document.createElement('label');
+        label.append(unreadOnly, ' ' + t('Unread only','Solo sin leer','غير المقروءة فقط'));
+        unreadOnly.onchange = () => { selected.clear(); page = 0; renderList(); };
+        const archive = document.createElement('button');
+        archive.type = 'button';
+        archive.className = 'm-btn m-btn--ghost';
+        archive.textContent = t('Archive selected','Archivar selección','أرشفة المحدد');
+        const undo = archive.cloneNode();
+        undo.hidden = true;
+        undo.textContent = t('Undo','Deshacer','تراجع');
+        archive.onclick = () => {
+            const moved = EMAILS.filter(item => item.folder === 'inbox' && selected.has(item.id));
+            if (!moved.length) return;
+            moved.forEach(item => item.folder = 'archive');
+            changeFolder('inbox');
+            undo.hidden = false;
+            undo.onclick = () => {
+                moved.filter(item => item.folder === 'archive').forEach(item => item.folder = 'inbox');
+                undo.hidden = true;
+                changeFolder('inbox');
+            };
+        };
+        mailTools.append(label,archive,undo);
+        document.querySelector('.inbox-toolbar').after(mailTools);
         function renderList() {
+            mailTools.classList.toggle('d-none',folder !== 'inbox');
+            archive.disabled = !selected.size;
             list.innerHTML = '';
-            EMAILS.forEach((em) => {
+            save('mail-flags',Object.fromEntries(EMAILS.map(em => [em.id,{folder:em.folder,starred:em.starred,unread:em.unread}])));
+            const filtered = EMAILS.filter(em => inside(em,folder) && (folder !== 'inbox' || !unreadOnly.checked || em.unread) && [em.sender,em.subject,em.preview].join(' ').toLowerCase().includes(query.toLowerCase()));
+            if (ascending) filtered.reverse();
+            page = Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));
+            const offset = page*size;
+            document.getElementById('pagination-info').textContent = filtered.length ? (offset+1)+'–'+Math.min(filtered.length,offset+size)+' / '+filtered.length : '0';
+            previous.disabled = !page;
+            next.disabled = offset+size >= filtered.length;
+            tabs.forEach((tab,i) => {
+                const badge = tab.querySelector('.inbox-tab__count');
+                if (badge) badge.textContent = EMAILS.filter(em=>inside(em,folders[i])).length;
+            });
+            all('.inbox-stat__value')[2].textContent = EMAILS.filter(em=>em.folder==='snoozed').length;
+            all('.inbox-stat__value')[3].textContent = EMAILS.filter(em=>em.folder==='sent' && em.time.startsWith(new Date().toLocaleDateString())).length;
+            inboxCount.textContent = filtered.length + ' · ' + tabs[folders.indexOf(folder)].childNodes[1].textContent.trim();
+            filtered.slice(offset,offset+size).forEach((em) => {
                 const li = document.createElement('li');
                 li.className = 'email-item';
                 if (em.unread) li.classList.add('is-unread');
@@ -165,6 +205,15 @@
                     </div>
                     <div class="email-item__meta">${attachIcon}<span>${escapeHtml(em.time)}</span></div>
                 `;
+                const select = li.querySelector('input');
+                select.checked = selected.has(em.id);
+                select.onchange = () => {
+                    if (select.checked) selected.add(em.id);
+                    else selected.delete(em.id);
+                    archive.disabled = !selected.size;
+                };
+                li.tabIndex = 0;
+                li.onkeydown = e => { if (e.target === li && e.key === 'Enter') li.click(); };
                 li.addEventListener('click', (e) => {
                     if (e.target.closest('[data-action="star"]')) return;
                     if (e.target.closest('input[type="checkbox"]')) return;
@@ -184,9 +233,6 @@
         function refreshCounts() {
             const unread = EMAILS.filter((e) => e.unread).length;
             const starred = EMAILS.filter((e) => e.starred).length;
-            inboxCount.textContent = `${EMAILS.length} message${EMAILS.length === 1 ? '' : 's'}${unread ? ` &middot; ${unread} unread` : ''}`;
-            inboxCount.innerHTML = inboxCount.textContent;
-            if (tabCount) tabCount.textContent = EMAILS.length;
             if (statUnread) statUnread.textContent = unread;
             if (statStarred) statStarred.textContent = starred;
         }
@@ -196,10 +242,11 @@
             return icons[type] || 'fa-file';
         }
 
-        function openEmail(id) {
+        function openEmail(id, highlight = false) {
             const em = EMAILS.find((e) => e.id === id);
             if (!em) return;
 
+            if (em.folder === 'drafts') return write(messages.find(m=>m.id===em.id));
             // Mark as read
             if (em.unread) { em.unread = false; }
 
@@ -213,7 +260,7 @@
             const attachmentsHtml = (em.attachments && em.attachments.length) ? `
                 <div class="inbox-reader__attachments">
                     ${em.attachments.map((a) => `
-                        <a class="inbox-reader__attachment" href="#" onclick="event.preventDefault(); window.toast && window.toast.info('Downloading ' + ${JSON.stringify(a.name)});">
+                        <a class="inbox-reader__attachment" href="#">
                             <span class="inbox-reader__attachment-icon"><i class="fa-regular ${attachIcon(a.type)}" aria-hidden="true"></i></span>
                             <div class="inbox-reader__attachment-info">
                                 <p class="inbox-reader__attachment-name">${escapeHtml(a.name)}</p>
@@ -259,15 +306,33 @@
             readerEmpty.style.display = 'none';
             readerContent.style.display = 'flex';
 
+            const actions = document.createElement('div');
+            actions.dataset.flowMessage = JSON.stringify({
+                kind: 'mail', threadId: em.id, messageId: em.id, title: em.subject, highlight
+            });
+            readerContent.querySelector('.inbox-reader__body').append(actions);
+
             // Wire reader actions
             readerContent.querySelectorAll('[data-action]').forEach((btn) => {
                 btn.addEventListener('click', (e) => handleAction(btn.dataset.action, em));
             });
             const sendBtn = document.getElementById('quick-reply-send');
             const replyInput = document.getElementById('quick-reply-input');
+            all('.inbox-reader__attachment',readerContent).forEach((link,i) => {
+                link.onclick = event => {
+                    event.preventDefault();
+                    const file = em.attachments[i];
+                    panel(file.name,[],null,null,file.size+' · '+t('Sample attachment. No file included.','Adjunto de ejemplo sin archivo.','مرفق توضيحي بدون ملف.'));
+                };
+            });
+            replyInput.value = replies[em.id] || '';
+            replyInput.oninput = () => {replies[em.id] = replyInput.value;save('replies',replies)};
             const sendReply = () => {
                 if (!replyInput.value.trim()) return;
-                window.toast && window.toast.success('Reply sent');
+                storeMessage({email:em.email,subject:'Re: '+em.subject,message:replyInput.value.trim()},'sent');
+                delete replies[em.id];
+                save('replies',replies);
+                window.toast?.info(localOnly);
                 replyInput.value = '';
             };
             sendBtn.addEventListener('click', sendReply);
@@ -292,27 +357,16 @@
                 openEmail(em.id);
                 return;
             }
-            if (action === 'archive') {
-                const idx = EMAILS.findIndex((e) => e.id === em.id);
-                if (idx >= 0) EMAILS.splice(idx, 1);
-                window.toast && window.toast.success('Email archived');
-                resetReader();
-                renderList();
-                closeReader();
-                return;
+            function move(where) {
+                em.folder = where;
+                changeFolder(folder);
             }
-            if (action === 'delete') {
-                const idx = EMAILS.findIndex((e) => e.id === em.id);
-                if (idx >= 0) EMAILS.splice(idx, 1);
-                window.toast && window.toast.success('Moved to trash');
-                resetReader();
-                renderList();
-                closeReader();
-                return;
-            }
+            if (action === 'archive') move('archive');
+            if (action === 'delete') move('trash');
             if (action === 'more') {
-                window.toast && window.toast.info('More options coming soon');
-                return;
+                const choices = ['inbox','snoozed','spam','archive','trash'];
+                const names = choices.map(where => tabs[folders.indexOf(where)].childNodes[1].textContent.trim());
+                panel(em.subject,[['folder',t('Move to','Mover a','نقل إلى'),names]],data => move(choices[names.indexOf(data.folder)]));
             }
         }
 
@@ -323,31 +377,21 @@
             readerEmpty.style.display = '';
         }
 
-        // Header buttons
-        const refreshBtn = document.getElementById('inbox-refresh-btn');
-        if (refreshBtn) refreshBtn.addEventListener('click', () => {
-            window.toast && window.toast.success('Inbox refreshed');
-        });
-        const composeBtn = document.getElementById('inbox-compose-btn');
-        if (composeBtn) composeBtn.addEventListener('click', () => {
-            window.toast && window.toast.info('Compose window coming soon');
-        });
-        const markAllReadBtn = document.getElementById('mark-all-read-btn');
-        if (markAllReadBtn) markAllReadBtn.addEventListener('click', () => {
-            EMAILS.forEach((e) => { e.unread = false; });
-            renderList();
-            window.toast && window.toast.success('All messages marked as read');
-        });
-
-        // Folder tab toggle (visual only)
-        document.querySelectorAll('.inbox-tabs .inbox-tab').forEach((tab) => {
-            tab.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.querySelectorAll('.inbox-tabs .inbox-tab').forEach((t) => t.classList.remove('is-active'));
-                tab.classList.add('is-active');
-            });
-        });
-
         renderList();
+        const target = new URLSearchParams(location.search).get('message');
+        const match = EMAILS.find(em => em.id === target && em.folder !== 'drafts');
+        const draftId = new URLSearchParams(location.search).get('draft');
+        const draft = messages.find(item => item.id === draftId && item.folder === 'drafts');
+        if (draft) write(draft);
+        else if (match) {
+            changeFolder(match.folder);
+            const rows = EMAILS.filter(em => inside(em,folder));
+            page = Math.floor(rows.indexOf(match) / size);
+            openEmail(match.id, true);
+        } else if (location.hash === '#compose') {
+            write(read('compose',{}));
+            save('compose',null);
+            history.replaceState(null,'',location.pathname);
+        }
     })();
     </script>

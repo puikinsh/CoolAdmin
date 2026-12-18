@@ -1,6 +1,6 @@
 {
   "name": "cooladmin",
-  "version": "3.5.1",
+  "version": "3.6.0",
   "description": "CoolAdmin — Bootstrap 5.3 admin dashboard template. 35 pages, vanilla JavaScript, Chart.js, FullCalendar 7, Leaflet, six accent themes, command palette, and a Pug + SCSS + Vite source pipeline.",
   "type": "module",
   "license": "MIT",
@@ -29,6 +29,7 @@
     "colorlib"
   ],
   "files": [
+    "DASHBOARD.md",
     "*.html",
     "css/",
     "js/",
@@ -41,6 +42,7 @@
     "LICENSE.md"
   ],
   "scripts": {
+    "test:tools": "npm --prefix browser-tests test",
     "dev": "concurrently --kill-others -n pug,sass,vite -c blue,magenta,green \"npm:dev:pug\" \"npm:dev:sass\" \"npm:dev:vite\"",
     "dev:pug": "node scripts/build-pug.js --watch",
     "dev:sass": "sass --watch src/scss/theme.scss:css/theme.css src/scss/app.scss:css/app.css --no-source-map --style=expanded",
@@ -49,17 +51,17 @@
     "build:pug": "node scripts/build-pug.js",
     "build:sass": "sass src/scss/theme.scss:css/theme.css src/scss/app.scss:css/app.css --no-source-map --style=expanded",
     "build:vendor": "node scripts/build-vendor.js",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
     "check": "npm run build && npm test"
   },
   "devDependencies": {
-    "chokidar": "^6.0.0",
-    "concurrently": "^10.0.7",
+    "chokidar": "^6.0.1",
+    "concurrently": "^10.1.0",
     "fullcalendar": "^7.1.5",
     "pug": "^3.0.4",
-    "sass": "^1.108.2",
-    "terser": "^5.51.2",
-    "vite": "^8.3.8"
+    "sass": "^1.109.0",
+    "terser": "^5.51.4",
+    "vite": "^8.4.4"
   },
   "engines": {
     "node": ">=22.22.0"

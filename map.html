@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-    <meta name="generator" content="CoolAdmin 3.5.1"/>
+    <script src="js/native-ui/prefs.js"></script>
+    <meta name="generator" content="CoolAdmin 3.6.0"/>
     <meta name="description" content="Interactive maps powered by Leaflet 1.9.4 with regional markers."/>
     <title>Maps | CoolAdmin Bootstrap 5 Admin Dashboard</title>
     <meta property="og:type" content="website"/>
@@ -22,6 +23,10 @@
     <link href="vendor/css-hamburgers/hamburgers.min.css" rel="stylesheet" media="all"/>
     <link href="css/theme.css" rel="stylesheet" media="all"/>
     <link href="css/app.css" rel="stylesheet" media="all"/>
+    <link href="js/native-ui/base.css" rel="stylesheet"/>
+    <link href="js/native-ui/template.css" rel="stylesheet"/>
+    <script src="js/native-ui/labels.js" defer="defer"></script>
+    <script src="js/native-ui/page.js" defer="defer"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   </head>
   <body class="app"><a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
@@ -43,6 +48,24 @@
                   <li><a href="index2.html">Dashboard 2</a></li>
                   <li><a href="index3.html">Dashboard 3</a></li>
                   <li><a href="index4.html">Dashboard 4</a></li>
+                </ul>
+              </li>
+              <li class="has-sub"><a class="js-arrow" href="#"><i class="fa-solid fa-layer-group"></i>Tools</a>
+                <ul class="navbar-mobile-sub__list list-unstyled js-sub-list">
+                  <li><a href="index.html?tool=analyst">AI analyst</a></li>
+                  <li><a href="index.html?tool=projects">Projects</a></li>
+                  <li><a href="index.html?tool=sales">Sales</a></li>
+                  <li><a href="index.html?tool=automations">Automations</a></li>
+                  <li><a href="index.html?tool=team">Team settings</a></li>
+                  <li><a href="index.html?tool=billing">Billing</a></li>
+                  <li><a href="index.html?tool=usage">Usage</a></li>
+                  <li><a href="index.html?tool=customize">Dashboard builder</a></li>
+                  <li><a href="index.html?tool=templates">Page templates</a></li>
+                  <li><a href="index.html?tool=api-adapters">API adapters</a></li>
+                  <li><a href="index.html?tool=theme">Theme customizer</a></li>
+                  <li><a href="index.html?tool=focus">Team capacity</a></li>
+                  <li><a href="index.html?tool=report">Dashboard report</a></li>
+                  <li><a href="index.html?tool=chat">Chat</a></li>
                 </ul>
               </li>
               <li><a href="chart.html"><i class="fa-solid fa-chart-bar"></i>Charts</a></li>
@@ -115,6 +138,24 @@
                   <li><a href="index4.html">Dashboard 4</a></li>
                 </ul>
               </li>
+              <li class="has-sub"><a class="js-arrow" href="#"><i class="fa-solid fa-layer-group"></i>Tools</a>
+                <ul class="list-unstyled navbar__sub-list js-sub-list">
+                  <li><a href="index.html?tool=analyst">AI analyst</a></li>
+                  <li><a href="index.html?tool=projects">Projects</a></li>
+                  <li><a href="index.html?tool=sales">Sales</a></li>
+                  <li><a href="index.html?tool=automations">Automations</a></li>
+                  <li><a href="index.html?tool=team">Team settings</a></li>
+                  <li><a href="index.html?tool=billing">Billing</a></li>
+                  <li><a href="index.html?tool=usage">Usage</a></li>
+                  <li><a href="index.html?tool=customize">Dashboard builder</a></li>
+                  <li><a href="index.html?tool=templates">Page templates</a></li>
+                  <li><a href="index.html?tool=api-adapters">API adapters</a></li>
+                  <li><a href="index.html?tool=theme">Theme customizer</a></li>
+                  <li><a href="index.html?tool=focus">Team capacity</a></li>
+                  <li><a href="index.html?tool=report">Dashboard report</a></li>
+                  <li><a href="index.html?tool=chat">Chat</a></li>
+                </ul>
+              </li>
               <li><a href="chart.html"><i class="fa-solid fa-chart-bar"></i>Charts</a></li>
               <li class="has-sub"><a class="js-arrow" href="#"><i class="fa-solid fa-table"></i>Tables</a>
                 <ul class="list-unstyled navbar__sub-list js-sub-list">
@@ -181,98 +222,83 @@
                 </form>
                 <div class="header-button">
                   <div class="noti-wrap">
-                    <div class="noti__item js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Messages"><i class="fa-solid fa-comment-dots"></i><span class="quantity">1</span>
+                    <div class="noti__item js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Messages"><i class="fa-solid fa-comment-dots"></i><span class="quantity">2</span>
                       <div class="mess-dropdown js-dropdown">
                         <div class="mess__title">
-                          <p>You have 2 news message</p>
-                        </div>
-                        <div class="mess__item">
+                          <p>You have 2 messages</p>
+                        </div><a class="mess__item" href="index.html?tool=chat">
                           <div class="image img-cir img-40"><img src="images/icon/avatar-06.jpg" alt="Michelle Moreno"></div>
                           <div class="content">
                             <h6>Michelle Moreno</h6>
-                            <p>Have sent a photo</p><span class="time">3 min ago</span>
-                          </div>
-                        </div>
-                        <div class="mess__item">
+                            <p>Sent a photo</p><span class="time">3 min ago</span>
+                          </div></a><a class="mess__item" href="index.html?tool=chat">
                           <div class="image img-cir img-40"><img src="images/icon/avatar-04.jpg" alt="Diane Myers"></div>
                           <div class="content">
                             <h6>Diane Myers</h6>
-                            <p>You are now connected on message</p><span class="time">Yesterday</span>
-                          </div>
-                        </div>
-                        <div class="mess__footer"><a href="#">View all messages</a></div>
+                            <p>Now connected</p><span class="time">Yesterday</span>
+                          </div></a>
+                        <div class="mess__footer"><a href="index.html?tool=chat">View all messages</a></div>
                       </div>
                     </div>
-                    <div class="noti__item js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Emails"><i class="fa-solid fa-envelope"></i><span class="quantity">1</span>
+                    <div class="noti__item js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Emails"><i class="fa-solid fa-envelope"></i><span class="quantity">3</span>
                       <div class="email-dropdown js-dropdown">
                         <div class="email__title">
-                          <p>You have 3 New Emails</p>
-                        </div>
-                        <div class="email__item">
+                          <p>You have 3 emails</p>
+                        </div><a class="email__item" href="inbox.html">
                           <div class="image img-cir img-40"><img src="images/icon/avatar-06.jpg" alt="Cynthia Harvey"></div>
                           <div class="content">
                             <p>Meeting about new dashboard...</p><span>Cynthia Harvey, 3 min ago</span>
-                          </div>
-                        </div>
-                        <div class="email__item">
+                          </div></a><a class="email__item" href="inbox.html">
                           <div class="image img-cir img-40"><img src="images/icon/avatar-05.jpg" alt="Cynthia Harvey"></div>
                           <div class="content">
                             <p>Meeting about new dashboard...</p><span>Cynthia Harvey, Yesterday</span>
-                          </div>
-                        </div>
-                        <div class="email__item">
+                          </div></a><a class="email__item" href="inbox.html">
                           <div class="image img-cir img-40"><img src="images/icon/avatar-04.jpg" alt="Cynthia Harvey"></div>
                           <div class="content">
                             <p>Meeting about new dashboard...</p><span>Cynthia Harvey, January 15, 2025</span>
-                          </div>
-                        </div>
-                        <div class="email__footer"><a href="#">See all emails</a></div>
+                          </div></a>
+                        <div class="email__footer"><a href="inbox.html">See all emails</a></div>
                       </div>
                     </div>
                     <div class="noti__item js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="quantity">3</span>
                       <div class="notifi-dropdown js-dropdown">
                         <div class="notifi__title">
-                          <p>You have 3 Notifications</p>
-                        </div>
-                        <div class="notifi__item">
-                          <div class="bg-c1 img-cir img-40"><i class="fa-solid fa-envelope-open"></i></div>
+                          <p>3 unread</p>
+                          <button type="button" data-read-all>Mark all read</button>
+                        </div><a class="notifi__item" href="index.html?tool=projects" data-activity="review">
+                          <div class="bg-c1 img-cir img-40"><i class="fa-solid fa-at"></i></div>
                           <div class="content">
-                            <p>You got a email notification</p><span class="date">January 15, 2025 14:30</span>
-                          </div>
-                        </div>
-                        <div class="notifi__item">
-                          <div class="bg-c2 img-cir img-40"><i class="fa-solid fa-id-card"></i></div>
+                            <p>Diane requested a review</p><span class="date">14 min ago</span>
+                          </div></a><a class="notifi__item" href="index.html?tool=automations" data-activity="backup">
+                          <div class="bg-c2 img-cir img-40"><i class="fa-solid fa-circle-check"></i></div>
                           <div class="content">
-                            <p>Your account has been blocked</p><span class="date">January 15, 2025 14:30</span>
-                          </div>
-                        </div>
-                        <div class="notifi__item">
+                            <p>Backup completed</p><span class="date">1 hour ago</span>
+                          </div></a><a class="notifi__item" href="index.html?tool=billing" data-activity="storage">
                           <div class="bg-c3 img-cir img-40"><i class="fa-solid fa-file-lines"></i></div>
                           <div class="content">
-                            <p>You got a new file</p><span class="date">January 15, 2025 14:30</span>
-                          </div>
-                        </div>
-                        <div class="notifi__footer"><a href="#">All notifications</a></div>
+                            <p>Storage at 82%</p><span class="date">2 hours ago</span>
+                          </div></a>
+                        <div class="notifi__footer"><a href="notifications.html">All notifications</a></div>
                       </div>
                     </div>
                   </div>
                   <div class="account-wrap">
                     <div class="account-item clearfix js-item-menu" role="button" tabindex="0" aria-haspopup="true" aria-label="Account menu">
                       <div class="image"><img src="images/icon/avatar-01.jpg" alt="John Doe"></div>
-                      <div class="content"><a class="js-acc-btn" href="#">john doe</a></div>
+                      <div class="content"><span class="js-acc-btn">John Doe</span></div>
                       <div class="account-dropdown js-dropdown">
                         <div class="info clearfix">
-                          <div class="image"><a href="#"><img src="images/icon/avatar-01.jpg" alt="John Doe"></a></div>
+                          <div class="image"><a href="profile.html"><img src="images/icon/avatar-01.jpg" alt="John Doe"></a></div>
                           <div class="content">
-                            <h5 class="name"><a href="#">john doe</a></h5><span class="email">johndoe@example.com</span>
+                            <h5 class="name"><a href="profile.html">John Doe</a></h5><span class="email">johndoe@example.com</span>
                           </div>
                         </div>
                         <div class="account-dropdown__body">
-                          <div class="account-dropdown__item"><a href="#"><i class="fa-solid fa-user"></i>Account</a></div>
-                          <div class="account-dropdown__item"><a href="#"><i class="fa-solid fa-gear"></i>Setting</a></div>
-                          <div class="account-dropdown__item"><a href="#"><i class="fa-solid fa-sack-dollar"></i>Billing</a></div>
+                          <div class="account-dropdown__item"><a href="profile.html"><i class="fa-solid fa-user"></i>Account</a></div>
+                          <div class="account-dropdown__item"><a href="index.html?tool=theme"><i class="fa-solid fa-gear"></i>Settings</a></div>
+                          <div class="account-dropdown__item"><a href="index.html?tool=billing"><i class="fa-solid fa-sack-dollar"></i>Billing</a></div>
                         </div>
-                        <div class="account-dropdown__footer"><a href="#"><i class="fa-solid fa-power-off"></i>Logout</a></div>
+                        <div class="account-dropdown__footer"><a href="login.html"><i class="fa-solid fa-power-off"></i>Demo sign-in</a></div>
                       </div>
                     </div>
                   </div>
@@ -406,8 +432,10 @@
     <script src="vendor/bootstrap-5.3.9.bundle.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="js/bootstrap5-init.js"></script>
+    <script src="js/records.js"></script>
     <script src="js/main-vanilla.js"></script>
-    <script src="js/modern-plugins.js"></script><script>
+    <script src="js/modern-plugins.js"></script>
+    <script src="js/activity.js"></script><script>
     document.addEventListener('DOMContentLoaded', function() {
         // Only initialize if this is map.html
         const isMapPage = window.location.pathname.includes('map.html') || document.title.includes('Maps');
@@ -529,7 +557,7 @@
                     }).addTo(map);
 
                     // Add markers for each data point
-                    config.data.forEach(point => {
+                    config.data.forEach((point,index) => {
                         const marker = L.circleMarker([point.lat, point.lng], {
                             radius: Math.sqrt(point.value / 200) + 3,
                             fillColor: point.color,
@@ -548,6 +576,18 @@
                         `);
 
                         // Hover effects
+                        const property = document.querySelector('main select[name=property]');
+                        const period = document.querySelector('main select[name=time]');
+                        function filter() {
+                            const visible = !property.selectedIndex || property.selectedIndex === 1+(index%2);
+                            const value = Math.round(point.value/[1,12,365][period.selectedIndex]);
+                            if (visible) marker.addTo(map);
+                            else marker.remove();
+                            marker.setRadius(Math.sqrt(value / 200) + 3);
+                            marker.setPopupContent(point.name+' · $'+value.toLocaleString());
+                        }
+                        property.addEventListener('change',filter);
+                        period.addEventListener('change',filter);
                         marker.on('mouseover', function() {
                             this.setStyle({
                                 fillOpacity: 0.9,

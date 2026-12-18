@@ -5,30 +5,100 @@
         let draggedCard = null;
 
         function refreshCount(col) {
-            const count = col.querySelectorAll('.kanban-card').length;
+            const count = col.querySelectorAll('.kanban-card:not([hidden])').length;
             const badge = col.querySelector('.kanban-col__count');
             if (badge) badge.textContent = count;
         }
 
+        const {t,all,panel,save,read} = CoolActions;
+        const lists = all('.kanban-col__list',board);
+        const names = all('.kanban-col__title',board).map(title => title.innerText.replace(/\d+\s*$/,'').trim());
+        const initial = all('.kanban-card',board);
+        initial.forEach((card,i) => card.dataset.card = String(i));
+        const titleOf = card => card.querySelector('.kanban-card__title');
+        let query = '';
+        function persist() {
+            save('board',lists.map(list => all('.kanban-card',list).map(card => ({
+                id:card.dataset.card, title:titleOf(card).textContent
+            }))));
+            filter();
+        }
+        function filter() {
+            lists.forEach(list => {
+                all('.kanban-card',list).forEach(card => {
+                    card.hidden = !card.innerText.toLowerCase().includes(query.toLowerCase());
+                });
+                refreshCount(list.parentNode);
+            });
+        }
+        function create(title) {
+            const card = document.createElement('article');
+            card.className = 'kanban-card';
+            card.draggable = true;
+            const label = document.createElement('p');
+            label.className = 'kanban-card__title';
+            label.textContent = title;
+            card.append(label);
+            return card;
+        }
+        function edit(list,card) {
+            const form = panel(names[lists.indexOf(list)],[
+                ['title',t('Title','Título','العنوان'),'text',card && titleOf(card).textContent || ''],
+                ['stage',t('Column','Columna','العمود'),names,names[lists.indexOf(list)]]
+            ], data => {
+                if (!card) {
+                    card = create(data.title);
+                    card.dataset.card = 'local-' + Date.now();
+                    setupCard(card);
+                }
+                titleOf(card).textContent = data.title;
+                lists[names.indexOf(data.stage)].append(card);
+                query = '';
+                persist();
+                card.scrollIntoView({block:'nearest'});
+            });
+            if (card) {
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'btn btn-outline-danger';
+                remove.textContent = t('Delete','Eliminar','حذف');
+                remove.onclick = () => {card.remove();persist();form.closest('dialog').close()};
+                form.lastElementChild.prepend(remove);
+            }
+        }
+        const stored = CoolRecords.boardRows(read('board',null));
+        if (stored?.length === lists.length) {
+            lists.forEach(list => list.replaceChildren());
+            stored.forEach((rows,i) => rows.forEach(row => {
+                const card = initial[row.id] || create(row.title);
+                card.dataset.card = row.id;
+                titleOf(card).textContent = row.title;
+                lists[i].append(card);
+            }));
+        }
+        filter();
         board.querySelectorAll('.kanban-card').forEach(setupCard);
-        board.querySelectorAll('.kanban-col__list').forEach(setupColumn);
-        board.querySelectorAll('.kanban-col__add button').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const col = btn.closest('.kanban-col');
-                const list = col.querySelector('.kanban-col__list');
-                const title = prompt('Card title:');
-                if (!title) return;
-                const card = document.createElement('article');
-                card.className = 'kanban-card';
-                card.draggable = true;
-                card.innerHTML = '<div class="kanban-card__labels"><span class="kanban-card__label kanban-card__label--feature">Feature</span></div><p class="kanban-card__title"></p><div class="kanban-card__footer"><span class="kanban-card__meta"><i class="fa-regular fa-calendar"></i>Today</span></div>';
-                card.querySelector('.kanban-card__title').textContent = title;
-                list.appendChild(card);
-                setupCard(card);
-                refreshCount(col);
-                if (window.toast) window.toast.success('Card added');
+        lists.forEach((list,i) => {
+            setupColumn(list);
+            const add = list.parentNode.querySelector('.kanban-col__add button');            if (add) add.onclick = () => edit(list);
+            list.parentNode.querySelector('header button').onclick = () => panel(names[i],[
+                ['order',t('Sort','Ordenar','ترتيب'),['A → Z','Z → A']]
+            ],data => {
+                const cards = all('.kanban-card',list).sort((a,b) => titleOf(a).textContent.localeCompare(titleOf(b).textContent));
+                list.append(...(data.order === 'A → Z' ? cards : cards.reverse()));
+                persist();
             });
         });
+        document.querySelector('.page-header__actions button').onclick = () => panel(t('Filter','Filtrar','تصفية'),[
+            ['query',t('Search','Buscar','بحث'),'search',query,true]
+        ],data => {query=data.query;filter()});
+
+        const id = new URLSearchParams(location.search).get('card');
+        const target = all('.kanban-card', board).find(card => card.dataset.card === id);
+        if (target) {
+            target.scrollIntoView({block:'center', inline:'nearest'});
+            edit(target.parentNode, target);
+        }
 
         const newBtn = document.getElementById('kanban-new-btn');
         if (newBtn) {
@@ -39,6 +109,9 @@
         }
 
         function setupCard(card) {
+            card.tabIndex = 0;
+            card.onclick = () => edit(card.parentNode,card);
+            card.onkeydown = event => {if (event.key === 'Enter') card.click()};
             card.addEventListener('dragstart', () => {
                 draggedCard = card;
                 card.classList.add('is-dragging');
@@ -64,7 +137,7 @@
             });
             list.addEventListener('drop', () => {
                 list.classList.remove('is-drop-target');
-                board.querySelectorAll('.kanban-col').forEach(refreshCount);
+                persist();
                 if (window.toast) window.toast.info('Card moved');
             });
         }

@@ -11,7 +11,24 @@
         const calendarEl = document.getElementById('calendar');
         if (!calendarEl) return;
 
-        const events = buildEvents(new Date());
+        const {read,csv,header} = CoolActions;
+        const events = [...buildEvents(new Date()),...read('events',[])];
+        try {
+            const saved = JSON.parse(localStorage.getItem('cooladmin.dashboard-tasks.v1'));
+            if (Array.isArray(saved?.custom)) {
+                for (const item of saved.custom) {
+                    if (item?.done || !Number.isSafeInteger(item?.id) || !/^\d{4}-\d{2}-\d{2}$/.test(item.dueDate)) continue;
+                    events.push({
+                        title: item.title,
+                        start: item.dueDate,
+                        allDay: true,
+                        color: '#e0f3f1',
+                        contrastColor: '#0d8780',
+                        extendedProps: { task: item.id, project: item.projectTask?.projectId || 'project-website' }
+                    });
+                }
+            }
+        } catch { /* The local calendar is also usable without storage. */ }
         renderDeadlineList(events);
 
         const calendar = new FullCalendar.Calendar(calendarEl, {
@@ -38,6 +55,11 @@
             eventClick: function (info) {
                 info.jsEvent.preventDefault();
                 const e = info.event;
+                if (e.extendedProps.task) {
+                    location.assign('index.html?tool=projects&project=' + encodeURIComponent(e.extendedProps.project)
+                        + '&task=task-native-' + e.extendedProps.task);
+                    return;
+                }
                 const start = e.start ? e.start.toLocaleString(undefined, {
                     weekday: 'short', month: 'short', day: 'numeric',
                     hour: 'numeric', minute: '2-digit',
@@ -54,6 +76,10 @@
                container size itself, so no manual updateSize() call is needed. */
         });
         calendar.render();
+        header[0].onclick = () => csv('events.csv',[
+            ['Title','Start','End'],
+            ...calendar.getEvents().map(event => [event.title,event.startStr,event.endStr])
+        ]);
         window.calendarInstance = calendar;
     });
 
@@ -215,6 +241,7 @@
 
         const todayISO = new Date();
         todayISO.setHours(0, 0, 0, 0);
+        container.replaceChildren();
         const upcoming = allEvents
             .map((ev) => ({ ev, start: new Date(ev.start) }))
             .filter((x) => x.start >= todayISO)
@@ -252,14 +279,16 @@
 
     /* "Add event" button in the page header */
     function addNewEvent() {
-        const title = prompt('Event title:');
-        if (!title || !window.calendarInstance) return;
-        window.calendarInstance.addEvent({
-            title,
-            start: new Date(),
-            color: '#eaf0fc',
-            contrastColor: '#4272d7',
-            extendedProps: { type: 'custom' },
+        const {t,panel,header,save,read} = CoolActions;
+        const calendar = window.calendarInstance;
+        panel(header[1].textContent.trim(),[
+            ['title',t('Title','Título','العنوان')],
+            ['start',t('Date','Fecha','التاريخ'),'datetime-local']
+        ], data => {
+            calendar.addEvent(data);
+            calendar.gotoDate(data.start);
+            save('events',[...read('events',[]),data]);
+            renderDeadlineList(calendar.getEvents());
         });
     }
     </script>

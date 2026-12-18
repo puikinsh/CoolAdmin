@@ -4,8 +4,8 @@
                                 <p class="subtitle">Manage your profile, security, notifications, and billing.</p>
                             </div>
                             <div class="page-header__actions">
-                                <button type="button" class="m-btn m-btn--ghost" onclick="window.toast && window.toast.info('Discarded changes')">Cancel</button>
-                                <button type="button" class="m-btn m-btn--primary" onclick="window.toast && window.toast.success('Settings saved')">
+                                <button type="button" class="m-btn m-btn--ghost" onclick="location.reload()">Cancel</button>
+                                <button type="button" class="m-btn m-btn--primary" data-save-profile>
                                     <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save changes
                                 </button>
                             </div>
@@ -106,10 +106,10 @@
                                             <header class="m-card__header">
                                                 <div>
                                                     <h2 class="m-card__title">Personal information</h2>
-                                                    <p class="m-card__subtitle">Used across the dashboard and on invoices.</p>
+                                                    <p class="m-card__subtitle">Demo only. Use fictional details. Saved in this browser.</p>
                                                 </div>
                                             </header>
-                                            <form onsubmit="event.preventDefault(); window.toast && window.toast.success('Profile updated');">
+                                            <form data-demo-profile>
                                                 <div class="row">
                                                     <div class="col-md-6 form-group">
                                                         <label for="first-name">First name</label>
@@ -146,14 +146,7 @@
                                                     </div>
                                                     <div class="col-md-6 form-group">
                                                         <label for="lang">Language</label>
-                                                        <select id="lang" class="form-select">
-                                                            <option selected>English (US)</option>
-                                                            <option>English (UK)</option>
-                                                            <option>Deutsch</option>
-                                                            <option>Français</option>
-                                                            <option>Español</option>
-                                                            <option>日本語</option>
-                                                        </select>
+                                                        <select id="lang" class="form-select"><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option></select>
                                                     </div>
                                                 </div>
                                             </form>
@@ -173,7 +166,7 @@
                                                     <p class="m-card__subtitle">Use at least 12 characters with a mix of letters, numbers, and symbols.</p>
                                                 </div>
                                             </header>
-                                            <form onsubmit="event.preventDefault(); window.toast && window.toast.success('Password updated');">
+                                            <form>
                                                 <div class="form-group">
                                                     <label for="cur-pw">Current password</label>
                                                     <input id="cur-pw" type="password" class="form-control" autocomplete="current-password">
@@ -341,7 +334,7 @@
                                                 </div>
                                                 <div style="display: flex; gap: 8px;">
                                                     <a href="pricing.html" class="m-btn m-btn--ghost">Change plan</a>
-                                                    <button type="button" class="m-btn m-btn--primary">Manage billing</button>
+                                                    <a class="m-btn m-btn--primary" href="index.html?tool=billing">Manage billing</a>
                                                 </div>
                                             </div>
                                         </section>
@@ -377,14 +370,14 @@
                                                         <td>INV-2026-04</td>
                                                         <td class="num">$24.00</td>
                                                         <td><span class="status--process">Paid</span></td>
-                                                        <td><a href="#" style="color: var(--m-accent); font-size: 12.5px;">View</a></td>
+                                                        <td><a href="invoice.html" style="color: var(--m-accent); font-size: 12.5px;">View</a></td>
                                                     </tr>
                                                     <tr>
                                                         <td>Mar 1, 2026</td>
                                                         <td>INV-2026-03</td>
                                                         <td class="num">$24.00</td>
                                                         <td><span class="status--process">Paid</span></td>
-                                                        <td><a href="#" style="color: var(--m-accent); font-size: 12.5px;">View</a></td>
+                                                        <td><a href="invoice.html" style="color: var(--m-accent); font-size: 12.5px;">View</a></td>
                                                     </tr>
                                                 </tbody>
                                             </table>
